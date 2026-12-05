@@ -128,8 +128,8 @@ export default function LandingPage() {
 
   const floatingCards = [
     { title: 'Deep pothole on MG Road', category: 'Pothole', priority: 87, severity: 'critical', delay: 0, x: '72%', y: '20%' },
-    { title: 'Garbage overflow near market', category: 'Waste', priority: 64, severity: 'high', delay: 0.3, x: '60%', y: '55%' },
-    { title: 'Broken streetlight cluster', category: 'Streetlight', priority: 42, severity: 'medium', delay: 0.6, x: '78%', y: '68%' },
+    { title: 'Garbage overflow near market', category: 'Waste', priority: 64, severity: 'high', delay: 0.3, x: '60%', y: '46%' },
+    { title: 'Broken streetlight cluster', category: 'Streetlight', priority: 42, severity: 'medium', delay: 0.6, x: '78%', y: '71%' },
   ];
 
   const mapDots = [
