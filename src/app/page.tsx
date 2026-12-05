@@ -45,7 +45,8 @@ function IssueCard({ title, category, priority, severity, delay, x, y }: any) {
       animate={{ opacity: 1, scale: 1, y: [0, -8, 0] }}
       transition={{ delay, duration: 0.6, y: { repeat: Infinity, duration: 4 + delay, ease: 'easeInOut' } }}
       style={{
-        position: 'absolute', left: x, top: y,
+        // min() keeps the 180px card inside the panel — at 72%/78% left it overflowed and the panel clipped it
+        position: 'absolute', left: `min(${x}, calc(100% - 192px))`, top: y,
         background: 'var(--surface-alpha)',
         backdropFilter: 'blur(16px)',
         border: '1px solid var(--border)',
