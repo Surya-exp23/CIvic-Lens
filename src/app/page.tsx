@@ -57,6 +57,12 @@ const featureCards = [
   { img: '/images/feature-2.svg', title: 'Live City Map', text: 'Explore all reported issues across wards. Filter by status, category, and resolution progress.' },
   { img: '/images/feature-3.svg', title: 'Transparent Outcomes', text: 'Public logs show resolution times, actions taken, and ward-level performance metrics.' },
 ];
+const reports = [
+  { img: '/images/report-1.svg', title: 'Overflowing trash bin near park entrance', meta: 'MG Road · Reported today', status: 'Resolved', badge: ['#E5F2EA', C.green] },
+  { img: '/images/report-2.svg', title: 'Cracked footpath blocking wheelchair access', meta: 'Clock Tower Road · Reported 2 days ago', status: 'In Progress', badge: ['#FBF0DA', '#9A6B14'] },
+  { img: '/images/report-3.svg', title: 'Broken streetlight on a dark stretch', meta: 'Sardarpura · Reported 3 days ago', status: 'Open', badge: ['#FBE9E7', '#B03A2E'] },
+];
+
 
 
 // Floating issue card component
@@ -302,100 +308,50 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* CTA Section */}
-      <section style={{ padding: '60px 40px 120px', position: 'relative', overflow: 'hidden' }}>
-        {/* Far background glow — adapts via CSS var */}
-        <div style={{ position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%,-50%)', width: 700, height: 400, borderRadius: '50%', background: 'radial-gradient(ellipse, var(--cta-glow-a) 0%, transparent 70%)', pointerEvents: 'none' }} />
-
+      {/* Recent Reports */}
+      <section id="reports" style={{ padding: '88px 24px' }}>
         <div style={{ maxWidth: 1200, margin: '0 auto' }}>
-          <motion.div
-            initial={{ opacity: 0, y: 32 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            style={{
-              position: 'relative',
-              background: 'var(--cta-bg)',
-              border: '1px solid var(--cta-border)',
-              borderRadius: 28,
-              overflow: 'hidden',
-              display: 'grid',
-              gridTemplateColumns: '1fr auto',
-              alignItems: 'center',
-              gap: 40,
-              padding: '72px 80px',
-              boxShadow: 'var(--shadow-elevated)',
-            }}
-          >
-            {/* Layered corner glows — all via CSS vars */}
-            <div style={{ position: 'absolute', top: -80, left: -80, width: 320, height: 320, borderRadius: '50%', background: 'radial-gradient(circle, var(--cta-glow-a) 0%, transparent 70%)', pointerEvents: 'none' }} />
-            <div style={{ position: 'absolute', bottom: -60, right: -60, width: 280, height: 280, borderRadius: '50%', background: 'radial-gradient(circle, var(--cta-glow-b) 0%, transparent 70%)', pointerEvents: 'none' }} />
-
-            {/* Dot-grid overlay — subtle in both modes */}
-            <div style={{ position: 'absolute', inset: 0, backgroundImage: 'radial-gradient(var(--border) 1px, transparent 1px)', backgroundSize: '28px 28px', pointerEvents: 'none', opacity: 0.5 }} />
-
-            {/* Bottom accent line */}
-            <div style={{ position: 'absolute', bottom: 0, left: '10%', right: '10%', height: 1, background: 'linear-gradient(90deg, transparent, var(--accent), var(--accent-2), transparent)', opacity: 0.6 }} />
-
-            {/* Left: Text content */}
-            <div style={{ position: 'relative', zIndex: 1 }}>
-              {/* Floating tag */}
-              <div style={{ display: 'inline-flex', alignItems: 'center', gap: 7, background: 'var(--accent-dim)', border: '1px solid var(--cta-border)', borderRadius: 999, padding: '4px 14px', marginBottom: 24 }}>
-                <div style={{ width: 7, height: 7, borderRadius: '50%', background: 'var(--low)', boxShadow: '0 0 6px var(--low)' }} />
-                <span style={{ fontSize: 11, fontWeight: 700, letterSpacing: '0.08em', color: 'var(--accent)', textTransform: 'uppercase' }}>Live Platform · Free to Use</span>
-              </div>
-
-              <h2 style={{ fontFamily: 'var(--font-playfair)', fontSize: 'clamp(30px, 4vw, 52px)', fontWeight: 900, letterSpacing: '-0.03em', lineHeight: 1.1, marginBottom: 18, color: 'var(--text-primary)' }}>
-                See something broken?<br />
-                <span style={{ background: 'linear-gradient(90deg, var(--accent), var(--accent-2))', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>
-                  Report it in 30 seconds.
-                </span>
-              </h2>
-
-              <p style={{ fontSize: 15, color: 'var(--text-secondary)', lineHeight: 1.7, maxWidth: 460, marginBottom: 36 }}>
-                No account needed. Snap a photo, drop a pin, and let AI handle the rest — your report reaches the right department instantly.
-              </p>
-
-              <div style={{ display: 'flex', gap: 14, flexWrap: 'wrap' }}>
-                <Link href="/report" className="btn btn-primary btn-lg" style={{ gap: 10, paddingLeft: 28, paddingRight: 28 }}>
-                  <Camera size={18} />
-                  Report an Issue
-                  <ArrowRight size={16} />
-                </Link>
-                <Link href="/explore" className="btn btn-outline btn-lg" style={{ gap: 8 }}>
-                  Explore the Map
-                </Link>
-              </div>
+          <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: 20, marginBottom: 36, flexWrap: 'wrap' }}>
+            <div>
+              <h2 style={h2}>Recent reports near you</h2>
+              <p style={sub}>Real issues reported by residents, updated as departments act on them.</p>
             </div>
-
-            {/* Right: Decorative stat panel */}
-            <div style={{ position: 'relative', zIndex: 1, display: 'flex', flexDirection: 'column', gap: 16, flexShrink: 0, minWidth: 200 }}>
-              {[
-                { label: 'Issues Logged', value: '2,840+', color: 'var(--accent)' },
-                { label: 'Resolved This Month', value: '1,920', color: 'var(--low)' },
-                { label: 'Avg Resolution', value: '46 hrs', color: 'var(--accent-2)' },
-              ].map((stat, i) => (
-                <motion.div
-                  key={i}
-                  initial={{ opacity: 0, x: 20 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.4, delay: 0.2 + i * 0.1 }}
-                  style={{
-                    background: 'var(--surface-2)',
-                    border: '1px solid var(--border)',
-                    borderRadius: 14,
-                    padding: '16px 20px',
-                    backdropFilter: 'blur(8px)',
-                  }}
-                >
-                  <div style={{ fontSize: 22, fontWeight: 900, fontFamily: 'var(--font-playfair)', color: stat.color, letterSpacing: '-0.02em', marginBottom: 2 }}>{stat.value}</div>
-                  <div style={{ fontSize: 11, color: 'var(--text-muted)', fontWeight: 600, letterSpacing: '0.03em' }}>{stat.label}</div>
-                </motion.div>
-              ))}
-            </div>
-          </motion.div>
+            <Link href="/explore" style={{ fontSize: 14.5, fontWeight: 700, color: C.green, textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+              View all reports <ArrowRight size={16} />
+            </Link>
+          </div>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+            {reports.map(r => (
+              <div key={r.title} style={{ ...card, display: 'flex', alignItems: 'center', gap: 18, padding: 14 }}>
+                <img src={r.img} alt="" style={{ width: 118, height: 82, objectFit: 'cover', borderRadius: 10, flexShrink: 0 }} />
+                <div style={{ flex: 1, minWidth: 0 }}>
+                  <p style={{ fontSize: 16, fontWeight: 700, marginBottom: 4 }}>{r.title}</p>
+                  <p style={{ fontSize: 13, color: C.muted }}>{r.meta}</p>
+                </div>
+                <span style={{ background: r.badge[0], color: r.badge[1], fontSize: 12.5, fontWeight: 700, padding: '6px 13px', borderRadius: 999, flexShrink: 0 }}>{r.status}</span>
+              </div>
+            ))}
+          </div>
         </div>
+      </section>
+
+      {/* Testimonial */}
+      <section style={{ padding: '0 24px 88px' }}>
+        <div className="md:flex-col" style={{ maxWidth: 900, margin: '0 auto', background: C.surface, border: '1px solid ' + C.line, borderRadius: 16, boxShadow: '0 2px 10px rgba(18,38,58,0.05)', padding: '36px 40px', display: 'flex', gap: 24, alignItems: 'flex-start' }}>
+          <img src="/images/testimonial.svg" alt="Priya Sharma" style={{ width: 64, height: 64, borderRadius: '50%', flexShrink: 0 }} />
+          <div>
+            <p style={{ fontSize: 17.5, lineHeight: 1.65, marginBottom: 14 }}>“CivicLens made it so easy to report the drain issue near our school. I received updates the whole way and it was fixed within 3 days. Finally a platform that listens to us.”</p>
+            <p style={{ fontWeight: 800, fontSize: 14.5 }}>Priya Sharma</p>
+            <p style={{ fontSize: 13, color: C.muted }}>Resident, Sardarpura · Verified citizen</p>
+          </div>
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section style={{ background: C.green, padding: '72px 24px', textAlign: 'center' }}>
+        <h2 style={{ color: '#fff', fontSize: 'clamp(28px, 3.6vw, 40px)', fontWeight: 800, letterSpacing: '-0.02em', marginBottom: 12 }}>Help fix your neighbourhood</h2>
+        <p style={{ color: '#CFE5D6', fontSize: 16, marginBottom: 30 }}>Join thousands of residents keeping their city accountable and responsive.</p>
+        <Link href="/report" style={{ ...btnGreen, background: '#fff', color: C.greenDark }}>Report an Issue</Link>
       </section>
 
       {/* Footer */}
