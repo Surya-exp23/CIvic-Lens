@@ -4,6 +4,12 @@ import { MapContainer, TileLayer, CircleMarker, Popup, useMap } from 'react-leaf
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 
+// Map tiles: OpenStreetMap — free, no API key required.
+// Override with NEXT_PUBLIC_MAP_TILE_URL if you ever switch tile providers.
+const TILE_URL =
+  process.env.NEXT_PUBLIC_MAP_TILE_URL ||
+  'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png';
+
 const SEVERITY_COLORS: Record<string, string> = {
   critical: '#EF4444',
   high: '#F97316',
@@ -52,10 +58,10 @@ export default function LeafletMap({ issues, onIssueSelect }: LeafletMapProps) {
       style={{ width: '100%', height: '100%' }}
     >
       <TileLayer
-        url="https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png"
-        attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OSM</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'
+        url={TILE_URL}
+        attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
         maxNativeZoom={19}
-        maxZoom={22}
+        maxZoom={19}
         keepBuffer={4}
         updateWhenZooming={false}
         updateWhenIdle={true}
