@@ -344,12 +344,16 @@ function StepLocation({ onNext, onBack }: any) {
   // Autosuggest states
   const [suggestions, setSuggestions] = useState<any[]>([]);
   const [isSearching, setIsSearching] = useState(false);
+  const [searchError, setSearchError] = useState('');
+  const [noResults, setNoResults] = useState(false);
   const searchTimeout = useRef<NodeJS.Timeout | null>(null);
 
   const searchAddress = (query: string) => {
     setAddress(query);
     setSuggestions([]);
-    
+    setSearchError('');
+    setNoResults(false);
+
     if (searchTimeout.current) clearTimeout(searchTimeout.current);
     if (!query.trim() || query.length < 3) return;
 
@@ -357,10 +361,14 @@ function StepLocation({ onNext, onBack }: any) {
     searchTimeout.current = setTimeout(async () => {
       try {
         const res = await fetch(`https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(query)}&format=json&limit=5`);
+        if (!res.ok) throw new Error(`Address search failed: ${res.status}`);
         const data = await res.json();
-        setSuggestions(data);
+        const results = Array.isArray(data) ? data : [];
+        setSuggestions(results);
+        setNoResults(results.length === 0);
       } catch (err) {
         console.error('Failed to fetch suggestions:', err);
+        setSearchError('Address search is unavailable right now. You can still continue with the address you typed, or use "Use my current location" above.');
       } finally {
         setIsSearching(false);
       }
@@ -465,6 +473,11 @@ function StepLocation({ onNext, onBack }: any) {
             </motion.div>
           )}
         </AnimatePresence>
+
+        {searchError && <p style={{ color: 'var(--medium)', fontSize: 13, marginTop: 8 }}>{searchError}</p>}
+        {!searchError && noResults && (
+          <p style={{ color: 'var(--text-muted)', fontSize: 13, marginTop: 8 }}>No matches found — try a nearby area or landmark, or just continue with the address you typed.</p>
+        )}
       </div>
 
       {error && <p style={{ color: 'var(--medium)', fontSize: 13, marginBottom: 12 }}>{error}</p>}
