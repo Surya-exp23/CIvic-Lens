@@ -1,8 +1,7 @@
 'use client';
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
 import Link from 'next/link';
-import { ArrowRight, MapPin, Camera, Brain, Zap, Shield, BarChart2, CheckCircle2, ChevronRight, Activity, Map, AlertTriangle, Clock, Users, TrendingUp } from 'lucide-react';
+import { ArrowRight, MapPin, CheckCircle2 } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { useAuth } from '@/context/AuthContext';
 
@@ -62,92 +61,24 @@ const reports = [
   { img: '/images/report-2.svg', title: 'Cracked footpath blocking wheelchair access', meta: 'Clock Tower Road · Reported 2 days ago', status: 'In Progress', badge: ['#FBF0DA', '#9A6B14'] },
   { img: '/images/report-3.svg', title: 'Broken streetlight on a dark stretch', meta: 'Sardarpura · Reported 3 days ago', status: 'Open', badge: ['#FBE9E7', '#B03A2E'] },
 ];
+const footerCols = [
+  { title: 'Product', links: [['Live Map', '/explore'], ['Report an Issue', '/report'], ['Features', '#features'], ['How It Works', '#how-it-works']] },
+  { title: 'Community', links: [['Guidelines', '#'], ['Volunteer', '#'], ['Help Centre', '#']] },
+  { title: 'Company', links: [['About Us', '#'], ['Privacy', '#'], ['Terms', '#'], ['Contact', '#']] },
+];
 
 
 
-// Floating issue card component
-function IssueCard({ title, category, priority, severity, delay, x, y }: any) {
-  const severityColor: Record<string, string> = { critical: 'var(--critical)', high: 'var(--high)', medium: 'var(--medium)', low: 'var(--low)' };
-
-  return (
-    <motion.div
-      initial={{ opacity: 0, scale: 0.8 }}
-      animate={{ opacity: 1, scale: 1, y: [0, -8, 0] }}
-      transition={{ delay, duration: 0.6, y: { repeat: Infinity, duration: 4 + delay, ease: 'easeInOut' } }}
-      style={{
-        // min() keeps the 180px card inside the panel — at 72%/78% left it overflowed and the panel clipped it
-        position: 'absolute', left: `min(${x}, calc(100% - 192px))`, top: y,
-        background: 'var(--surface-alpha)',
-        backdropFilter: 'blur(16px)',
-        border: '1px solid var(--border)',
-        borderRadius: 'var(--radius-md)',
-        padding: '10px 14px',
-        width: 180,
-        boxShadow: '0 8px 32px rgba(0,0,0,0.4)',
-        zIndex: 5,
-      }}
-    >
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 6 }}>
-        <span style={{ fontSize: 10, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.05em', color: 'var(--text-muted)' }}>
-          {category}
-        </span>
-        <span style={{
-          fontSize: 10, fontWeight: 700, padding: '2px 8px', borderRadius: 999,
-          background: `${severityColor[severity]}20`,
-          color: severityColor[severity],
-          border: `1px solid ${severityColor[severity]}40`,
-        }}>
-          {severity.toUpperCase()}
-        </span>
-      </div>
-      <p style={{ fontSize: 12, fontWeight: 600, color: 'var(--text-primary)', marginBottom: 6, lineHeight: 1.4 }}>{title}</p>
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-        <span style={{ fontSize: 10, color: 'var(--text-muted)' }}>Priority</span>
-        <span style={{ fontSize: 13, fontWeight: 800, color: severityColor[severity] }}>{priority}</span>
-      </div>
-    </motion.div>
-  );
-}
-
-// Pulsing map dot component
-function MapDot({ x, y, color, delay }: any) {
-  return (
-    <div style={{ position: 'absolute', left: x, top: y }}>
-      <motion.div
-        animate={{ scale: [1, 1.8, 1], opacity: [0.7, 0, 0.7] }}
-        transition={{ repeat: Infinity, duration: 2 + delay, delay }}
-        style={{
-          position: 'absolute', inset: -6,
-          borderRadius: '50%',
-          background: color,
-          opacity: 0.3,
-        }}
-      />
-      <div style={{ width: 10, height: 10, borderRadius: '50%', background: color, border: '2px solid rgba(255,255,255,0.3)' }} />
-    </div>
-  );
-}
 
 export default function LandingPage() {
   const router = useRouter();
   const { user, loading: authLoading } = useAuth();
   
-  const [activeTab, setActiveTab] = useState('citizens');
-  const [wordIndex, setWordIndex] = useState(0);
-  const cycleWords = ['UNDERSTAND', 'INNOVATE', 'DESIGN'];
-
   useEffect(() => {
     if (!authLoading && user) {
       router.replace(user.role === 'admin' ? '/admin' : user.role === 'department' ? '/department' : '/dashboard');
     }
   }, [user, authLoading, router]);
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setWordIndex(prev => (prev + 1) % cycleWords.length);
-    }, 2500);
-    return () => clearInterval(interval);
-  }, []);
 
   const stats = [
     { target: 2840, suffix: '+', label: 'Issues Reported' },
@@ -156,34 +87,9 @@ export default function LandingPage() {
     { target: 12, suffix: '', label: 'Wards Covered' },
   ];
 
-  const floatingCards = [
-    { title: 'Deep pothole on MG Road', category: 'Pothole', priority: 87, severity: 'critical', delay: 0, x: '72%', y: '20%' },
-    { title: 'Garbage overflow near market', category: 'Waste', priority: 64, severity: 'high', delay: 0.3, x: '60%', y: '46%' },
-    { title: 'Broken streetlight cluster', category: 'Streetlight', priority: 42, severity: 'medium', delay: 0.6, x: '78%', y: '71%' },
-  ];
 
-  const mapDots = [
-    { x: '20%', y: '35%', color: 'var(--critical)', delay: 0 },
-    { x: '30%', y: '60%', color: 'var(--high)', delay: 0.4 },
-    { x: '55%', y: '40%', color: 'var(--medium)', delay: 0.8 },
-    { x: '45%', y: '70%', color: 'var(--critical)', delay: 1.2 },
-    { x: '62%', y: '25%', color: 'var(--low)', delay: 0.2 },
-    { x: '15%', y: '55%', color: 'var(--medium)', delay: 0.6 },
-    { x: '38%', y: '28%', color: 'var(--high)', delay: 1.0 },
-  ];
 
-  const howItWorks = [
-    { step: '01', icon: <Camera size={24} />, title: 'Capture & Report', desc: 'Upload a photo of the civic issue with a brief description. Takes under 30 seconds.' },
-    { step: '02', icon: <Brain size={24} />, title: 'AI Analyzes', desc: 'Gemini AI instantly classifies the issue, assesses severity, and calculates a priority score.' },
-    { step: '03', icon: <BarChart2 size={24} />, title: 'Prioritized & Routed', desc: 'Issues are ranked by impact, clustered to remove duplicates, and routed to the right department.' },
-    { step: '04', icon: <CheckCircle2 size={24} />, title: 'Resolved & Tracked', desc: 'Citizens get status updates as field workers resolve the issue. Full transparency end-to-end.' },
-  ];
 
-  const features = [
-    { icon: <Brain size={32} color="var(--accent)" />, title: 'AI-Powered Classification', desc: 'Gemini vision AI categorizes issues, estimates severity, and generates actionable summaries — not a basic chatbot.' },
-    { icon: <Zap size={32} color="var(--medium)" />, title: 'Duplicate Intelligence', desc: 'Geospatial + text similarity instantly surfaces near-duplicate reports, preventing noise and inflating community impact.' },
-    { icon: <Shield size={32} color="var(--accent-2)" />, title: 'Admin Command Center', desc: 'A priority queue answering "what needs attention right now" with department performance and resolution analytics.' },
-  ];
 
   return (
     <div style={{ minHeight: '100vh', background: C.bg, color: C.ink, fontFamily: 'var(--font-manrope)', overflowX: 'hidden' }}>
@@ -355,21 +261,30 @@ export default function LandingPage() {
       </section>
 
       {/* Footer */}
-      <footer style={{ borderTop: '1px solid var(--border)', padding: '28px 40px' }}>
-        <div style={{ maxWidth: 1280, margin: '0 auto', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 16 }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-            <img src="/Untitled-2.svg" alt="CivicLens Logo" style={{ width: 28, height: 28 }} />
-            <span style={{ fontWeight: 700 }}>CivicLens</span>
-            <span style={{ color: 'var(--text-muted)', fontSize: 13 }}>— Built to solve modern problems</span>
+      <footer style={{ background: C.navy, color: '#D7DEE5', padding: '64px 24px 0' }}>
+        <div className="md:grid-cols-2" style={{ maxWidth: 1200, margin: '0 auto', display: 'grid', gridTemplateColumns: '1.4fr 1fr 1fr 1fr', gap: 40, paddingBottom: 48 }}>
+          <div>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 9, marginBottom: 14 }}>
+              <span style={{ width: 34, height: 34, borderRadius: 9, background: C.green, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                <MapPin size={19} color="#fff" />
+              </span>
+              <span style={{ fontWeight: 800, fontSize: 20, color: '#fff', letterSpacing: '-0.02em' }}>CivicLens</span>
+            </div>
+            <p style={{ fontSize: 13.5, lineHeight: 1.65, color: '#9FB0BE', maxWidth: 280 }}>Built for communities to report, track, and resolve local issues together.</p>
           </div>
-          <div style={{ display: 'flex', gap: 20 }}>
-            {['Explore', 'Admin', 'GitHub'].map(l => (
-              <Link key={l} href={l === 'GitHub' ? 'https://github.com/Surya-exp23/Hackthon-project-1' : `/${l.toLowerCase()}`}
-                style={{ color: 'var(--text-muted)', fontSize: 13, textDecoration: 'none' }}
-                target={l === 'GitHub' ? '_blank' : undefined}
-              >{l}</Link>
-            ))}
-          </div>
+          {footerCols.map(col => (
+            <div key={col.title}>
+              <p style={{ color: '#fff', fontWeight: 700, fontSize: 14, marginBottom: 16 }}>{col.title}</p>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 11 }}>
+                {col.links.map(([label, href]) => (
+                  <Link key={label} href={href} style={{ fontSize: 13.5, color: '#9FB0BE', textDecoration: 'none' }}>{label}</Link>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+        <div style={{ borderTop: '1px solid rgba(255,255,255,0.12)', padding: '20px 0', textAlign: 'center', fontSize: 12.5, color: '#8CA0B0' }}>
+          © 2026 CivicLens. All rights reserved. · Made with care for stronger communities.
         </div>
       </footer>
     </div>
