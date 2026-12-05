@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900">
+  <rect width="1200" height="900" fill="#E9F0EA"/>
+  <g fill="none" stroke="#1B6B4A" stroke-width="6" opacity="0.45">
+    <rect x="530.0" y="380.0" width="140" height="110" rx="10"/>
+    <circle cx="565.0" cy="415.0" r="13"/>
+    <path d="M530.0 490.0 L590.0 435.0 L625.0 462.0 L648.0 444.0 L670.0 490.0"/>
+  </g>
+  <text x="50%" y="528.0" text-anchor="middle" font-family="sans-serif" font-size="17" font-weight="700" fill="#12263A">Replace this image</text>
+  <text x="50%" y="552.0" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#5B6B7A">public/images/hero.svg — citizen reporting an issue</text>
+</svg>

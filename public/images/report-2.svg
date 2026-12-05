@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="340" viewBox="0 0 480 340">
+  <rect width="480" height="340" fill="#E9F0EA"/>
+  <g fill="none" stroke="#1B6B4A" stroke-width="6" opacity="0.45">
+    <rect x="170.0" y="100.0" width="140" height="110" rx="10"/>
+    <circle cx="205.0" cy="135.0" r="13"/>
+    <path d="M170.0 210.0 L230.0 155.0 L265.0 182.0 L288.0 164.0 L310.0 210.0"/>
+  </g>
+  <text x="50%" y="248.0" text-anchor="middle" font-family="sans-serif" font-size="17" font-weight="700" fill="#12263A">Replace this image</text>
+  <text x="50%" y="272.0" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#5B6B7A">public/images/report-2.svg</text>
+</svg>
