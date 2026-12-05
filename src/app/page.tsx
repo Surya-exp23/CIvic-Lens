@@ -40,6 +40,24 @@ function useCounter(target: number, duration = 1200) {
 const C = { bg: '#FAF8F4', surface: '#FFFFFF', ink: '#12263A', muted: '#5B6B7A', green: '#1B6B4A', greenDark: '#145239', line: '#E7E2D9', navy: '#0E2233' };
 const btnGreen: CSSProperties = { display: 'inline-flex', alignItems: 'center', gap: 8, background: C.green, color: '#fff', padding: '13px 24px', borderRadius: 10, fontWeight: 700, fontSize: 15, textDecoration: 'none' };
 const btnOutline: CSSProperties = { display: 'inline-flex', alignItems: 'center', gap: 8, background: 'transparent', color: C.greenDark, padding: '13px 24px', borderRadius: 10, fontWeight: 700, fontSize: 15, textDecoration: 'none', border: '1.5px solid ' + C.green };
+const h2: CSSProperties = { fontSize: 'clamp(28px, 3.4vw, 38px)', fontWeight: 800, letterSpacing: '-0.02em', marginBottom: 10 };
+const sub: CSSProperties = { fontSize: 15.5, color: C.muted, lineHeight: 1.6 };
+const card: CSSProperties = { background: C.surface, border: '1px solid ' + C.line, borderRadius: 16, overflow: 'hidden', boxShadow: '0 2px 10px rgba(18,38,58,0.05)' };
+const cardImg: CSSProperties = { width: '100%', height: 150, objectFit: 'cover', display: 'block' };
+const cardTitle: CSSProperties = { fontSize: 16, fontWeight: 700, marginBottom: 6 };
+const cardText: CSSProperties = { fontSize: 13.5, color: C.muted, lineHeight: 1.6 };
+const steps = [
+  { img: '/images/step-1.svg', title: 'Report an Issue', text: 'Submit with photo, location, and category in under 30 seconds.' },
+  { img: '/images/step-2.svg', title: 'Get Notified', text: 'Local officials and volunteers are notified and start reviewing the report.' },
+  { img: '/images/step-3.svg', title: 'Transparent Tracking', text: 'Follow real-time updates as the issue moves from pending to in progress.' },
+  { img: '/images/step-4.svg', title: 'Issue Fixed', text: 'Resolution is verified, photos are shared, and the community is updated.' },
+];
+const featureCards = [
+  { img: '/images/feature-1.svg', title: 'Verified Reports', text: 'Each submission includes photo, location, and category — verified for accuracy before it reaches a department.' },
+  { img: '/images/feature-2.svg', title: 'Live City Map', text: 'Explore all reported issues across wards. Filter by status, category, and resolution progress.' },
+  { img: '/images/feature-3.svg', title: 'Transparent Outcomes', text: 'Public logs show resolution times, actions taken, and ward-level performance metrics.' },
+];
+
 
 // Floating issue card component
 function IssueCard({ title, category, priority, severity, delay, x, y }: any) {
@@ -240,206 +258,46 @@ export default function LandingPage() {
       </section>
 
       {/* How It Works */}
-      <section className="md:p-6" style={{ padding: '120px 40px', borderTop: '1px solid var(--border)', position: 'relative', overflow: 'hidden' }}>
-        {/* Ambient background glows */}
-        <div style={{ position: 'absolute', top: '20%', left: '-10%', width: 400, height: 400, borderRadius: '50%', background: 'radial-gradient(circle, rgba(59,130,246,0.07) 0%, transparent 70%)', pointerEvents: 'none' }} />
-        <div style={{ position: 'absolute', bottom: '10%', right: '-5%', width: 350, height: 350, borderRadius: '50%', background: 'radial-gradient(circle, rgba(124,108,246,0.07) 0%, transparent 70%)', pointerEvents: 'none' }} />
-
-        <div style={{ maxWidth: 1100, margin: '0 auto' }}>
-          {/* Section header — fully centered */}
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.55 }}
-            style={{ textAlign: 'center', marginBottom: 80 }}
-          >
-            <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8, background: 'var(--accent-dim)', border: '1px solid rgba(59,130,246,0.25)', borderRadius: 999, padding: '5px 16px', marginBottom: 20 }}>
-              <div style={{ width: 6, height: 6, borderRadius: '50%', background: 'var(--accent)' }} />
-              <p style={{ fontSize: 11, fontWeight: 700, letterSpacing: '0.1em', color: 'var(--accent)', textTransform: 'uppercase' }}>How It Works</p>
-            </div>
-            <h2 style={{ fontFamily: 'var(--font-playfair)', fontSize: 'clamp(30px, 4.5vw, 52px)', fontWeight: 900, letterSpacing: '-0.03em', lineHeight: 1.1, marginBottom: 16 }}>
-              From photo to action<br />
-              <span style={{ background: 'linear-gradient(90deg, var(--accent), var(--accent-2))', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>in 15 seconds</span>
-            </h2>
-            <p style={{ fontSize: 15, color: 'var(--text-secondary)', maxWidth: 480, margin: '0 auto', lineHeight: 1.65 }}>
-              A fully automated civic pipeline — from a single photo to a tracked resolution.
-            </p>
-          </motion.div>
-
-          {/* Steps grid */}
-          <div className="md:grid-cols-1" style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 20, position: 'relative' }}>
-
-            {/* Connector line */}
-            <div style={{
-              position: 'absolute',
-              top: 48,
-              left: 'calc(12.5% + 2px)',
-              right: 'calc(12.5% + 2px)',
-              height: 2,
-              background: 'linear-gradient(90deg, transparent, var(--accent) 20%, var(--accent-2) 80%, transparent)',
-              zIndex: 0,
-              opacity: 0.4,
-            }} />
-
-            {howItWorks.map((h, i) => (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, y: 32 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: i * 0.12 }}
-                style={{ textAlign: 'center', position: 'relative', zIndex: 1 }}
-              >
-                {/* Icon container with glow */}
-                <div style={{ position: 'relative', display: 'inline-block', marginBottom: 28 }}>
-                  <div style={{
-                    position: 'absolute',
-                    inset: -8,
-                    borderRadius: '50%',
-                    background: 'radial-gradient(circle, rgba(59,130,246,0.18) 0%, transparent 70%)',
-                  }} />
-                  <div style={{
-                    width: 72, height: 72,
-                    borderRadius: 20,
-                    background: 'linear-gradient(135deg, rgba(59,130,246,0.15) 0%, rgba(124,108,246,0.1) 100%)',
-                    border: '1px solid rgba(59,130,246,0.3)',
-                    backdropFilter: 'blur(12px)',
-                    display: 'flex', alignItems: 'center', justifyContent: 'center',
-                    color: 'var(--accent)',
-                    position: 'relative',
-                    boxShadow: '0 0 24px rgba(59,130,246,0.12), inset 0 1px 0 rgba(255,255,255,0.06)',
-                  }}>
-                    {h.icon}
-                  </div>
-                  {/* Step badge */}
-                  <div style={{
-                    position: 'absolute',
-                    top: -8, right: -8,
-                    width: 22, height: 22,
-                    borderRadius: '50%',
-                    background: 'linear-gradient(135deg, var(--accent), var(--accent-2))',
-                    display: 'flex', alignItems: 'center', justifyContent: 'center',
-                    fontSize: 10, fontWeight: 900, color: '#fff',
-                    boxShadow: '0 2px 8px rgba(59,130,246,0.4)',
-                  }}>{i + 1}</div>
+      <section id="how-it-works" style={{ padding: '88px 24px' }}>
+        <div style={{ maxWidth: 1200, margin: '0 auto' }}>
+          <div style={{ textAlign: 'center', marginBottom: 48 }}>
+            <h2 style={h2}>How it works</h2>
+            <p style={sub}>Simple steps to make your community better, from report to resolution.</p>
+          </div>
+          <div className="md:grid-cols-1" style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 20 }}>
+            {steps.map((s, i) => (
+              <div key={s.title} style={card}>
+                <div style={{ position: 'relative' }}>
+                  <img src={s.img} alt="" style={cardImg} />
+                  <span style={{ position: 'absolute', left: 14, bottom: -13, width: 28, height: 28, borderRadius: '50%', background: C.green, color: '#fff', fontSize: 13.5, fontWeight: 800, display: 'flex', alignItems: 'center', justifyContent: 'center', border: '2px solid #fff' }}>{i + 1}</span>
                 </div>
-
-                {/* Card content */}
-                <div style={{
-                  background: 'linear-gradient(160deg, rgba(255,255,255,0.03) 0%, rgba(255,255,255,0.01) 100%)',
-                  border: '1px solid var(--border)',
-                  borderRadius: 'var(--radius-lg)',
-                  padding: '20px 16px',
-                  backdropFilter: 'blur(8px)',
-                  transition: 'border-color 0.2s, transform 0.2s',
-                }}>
-                  <h3 style={{ fontSize: 15, fontWeight: 800, marginBottom: 10, letterSpacing: '-0.01em' }}>{h.title}</h3>
-                  <p style={{ fontSize: 12.5, color: 'var(--text-secondary)', lineHeight: 1.65 }}>{h.desc}</p>
+                <div style={{ padding: '24px 18px 20px' }}>
+                  <h3 style={cardTitle}>{s.title}</h3>
+                  <p style={cardText}>{s.text}</p>
                 </div>
-              </motion.div>
+              </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Feature Highlights */}
-      <section className="md:p-6" style={{ padding: '120px 40px', background: 'var(--surface)', position: 'relative', overflow: 'hidden' }}>
-        {/* Background texture — uses CSS var so it's visible in both modes */}
-        <div style={{ position: 'absolute', inset: 0, backgroundImage: 'radial-gradient(var(--section-dot) 1px, transparent 1px)', backgroundSize: '32px 32px', pointerEvents: 'none' }} />
-
-        <div style={{ maxWidth: 1200, margin: '0 auto', position: 'relative' }}>
-
-          {/* Section label */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-            style={{ textAlign: 'center', marginBottom: 64 }}
-          >
-            <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8, background: 'var(--accent-dim)', border: '1px solid var(--cta-border)', borderRadius: 999, padding: '5px 16px', marginBottom: 20 }}>
-              <div style={{ width: 6, height: 6, borderRadius: '50%', background: 'var(--accent)' }} />
-              <p style={{ fontSize: 11, fontWeight: 700, letterSpacing: '0.1em', color: 'var(--accent)', textTransform: 'uppercase' }}>Core Capabilities</p>
-            </div>
-            <h2 style={{ fontFamily: 'var(--font-playfair)', fontSize: 'clamp(28px, 4vw, 46px)', fontWeight: 900, letterSpacing: '-0.03em', lineHeight: 1.1, color: 'var(--text-primary)' }}>
-              Built different.<br />
-              <span style={{ background: 'linear-gradient(90deg, var(--accent), var(--accent-2))', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>Works smarter.</span>
-            </h2>
-          </motion.div>
-
-          {/* Bento-style 3-column cards */}
+      {/* Features */}
+      <section id="features" style={{ padding: '88px 24px', background: C.surface, borderTop: '1px solid ' + C.line, borderBottom: '1px solid ' + C.line }}>
+        <div style={{ maxWidth: 1200, margin: '0 auto' }}>
+          <div style={{ textAlign: 'center', marginBottom: 48 }}>
+            <h2 style={h2}>Features</h2>
+            <p style={sub}>Everything you need to keep your community informed and responsive.</p>
+          </div>
           <div className="md:grid-cols-1" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 20 }}>
-            {features.map((f, i) => {
-              // Using CSS vars where possible; only card-specific accent colours stay as rgba
-              const cardStyles = [
-                {
-                  border: 'rgba(59,130,246,0.2)',
-                  iconBg: 'var(--accent-dim)',
-                  iconBorder: 'rgba(59,130,246,0.2)',
-                  glow: 'rgba(59,130,246,0.1)',
-                  bottomLine: 'var(--accent)',
-                },
-                {
-                  border: 'var(--feature-card-border-b)',
-                  iconBg: 'var(--medium-dim)',
-                  iconBorder: 'rgba(234,179,8,0.2)',
-                  glow: 'rgba(234,179,8,0.08)',
-                  bottomLine: 'var(--medium)',
-                },
-                {
-                  border: 'var(--feature-card-border-c)',
-                  iconBg: 'var(--accent-2-dim)',
-                  iconBorder: 'rgba(14,165,233,0.2)',
-                  glow: 'rgba(14,165,233,0.1)',
-                  bottomLine: 'var(--accent-2)',
-                },
-              ];
-              const c = cardStyles[i];
-              return (
-                <motion.div
-                  key={i}
-                  initial={{ opacity: 0, y: 28 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: i * 0.12 }}
-                  style={{
-                    position: 'relative',
-                    background: 'var(--surface-2)',
-                    border: `1px solid ${c.border}`,
-                    borderRadius: 'var(--radius-xl)',
-                    padding: '36px 32px',
-                    overflow: 'hidden',
-                    cursor: 'default',
-                    boxShadow: 'var(--shadow-sm)',
-                    transition: 'transform 0.25s, box-shadow 0.25s',
-                  }}
-                  whileHover={{ y: -4, boxShadow: `var(--shadow-elevated), 0 0 40px ${c.glow}` }}
-                >
-                  {/* Icon box */}
-                  <div style={{
-                    width: 52, height: 52, borderRadius: 14,
-                    background: c.iconBg,
-                    border: `1px solid ${c.iconBorder}`,
-                    display: 'flex', alignItems: 'center', justifyContent: 'center',
-                    marginBottom: 24,
-                  }}>
-                    {f.icon}
-                  </div>
-
-                  {/* Text */}
-                  <h3 style={{ fontSize: 18, fontWeight: 800, marginBottom: 10, letterSpacing: '-0.02em', lineHeight: 1.2, color: 'var(--text-primary)' }}>{f.title}</h3>
-                  <p style={{ fontSize: 13.5, color: 'var(--text-secondary)', lineHeight: 1.7 }}>{f.desc}</p>
-
-                  {/* Bottom gradient accent line */}
-                  <div style={{
-                    position: 'absolute', bottom: 0, left: 0, right: 0, height: 2,
-                    background: `linear-gradient(90deg, transparent, ${c.bottomLine}, transparent)`,
-                    opacity: 0.6,
-                  }} />
-                </motion.div>
-              );
-            })}
+            {featureCards.map(f => (
+              <div key={f.title} style={card}>
+                <img src={f.img} alt="" style={cardImg} />
+                <div style={{ padding: '20px 20px 22px' }}>
+                  <h3 style={cardTitle}>{f.title}</h3>
+                  <p style={cardText}>{f.text}</p>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </section>
