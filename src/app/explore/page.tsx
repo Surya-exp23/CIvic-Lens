@@ -29,13 +29,20 @@ export default function ExplorePage() {
   const [selectedStatus, setSelectedStatus] = useState('all');
   const [selectedIssue, setSelectedIssue] = useState<any>(null);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(false);
   const [showFilters, setShowFilters] = useState(false);
 
-  useEffect(() => {
+  const loadIssues = () => {
+    setLoading(true);
+    setError(false);
     apiClient.get('/map/issues')
       .then(data => setIssues(data.issues || []))
-      .catch(() => setIssues([]))
+      .catch(() => setError(true))
       .finally(() => setLoading(false));
+  };
+
+  useEffect(() => {
+    loadIssues();
   }, []);
 
   const filtered = issues.filter(i => {
@@ -81,8 +88,24 @@ export default function ExplorePage() {
                 <p style={{ color: 'var(--text-muted)' }}>Loading city intelligence map...</p>
               </div>
             </div>
+          ) : error ? (
+            <div style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'var(--surface)' }}>
+              <div style={{ textAlign: 'center', padding: 24 }}>
+                <p style={{ fontWeight: 700, fontSize: 16, marginBottom: 8 }}>Couldn&apos;t load the map issues</p>
+                <p style={{ color: 'var(--text-muted)', fontSize: 14, marginBottom: 16 }}>Something went wrong while fetching reports. Check your connection and try again.</p>
+                <button onClick={loadIssues} className="btn btn-primary btn-sm">Retry</button>
+              </div>
+            </div>
           ) : (
             <MapComponent issues={filtered} onIssueSelect={setSelectedIssue} />
+          )}
+
+          {!loading && !error && filtered.length === 0 && (
+            <div style={{ position: 'absolute', left: '50%', bottom: 20, transform: 'translateX(-50%)', background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 999, padding: '8px 16px', boxShadow: 'var(--shadow-sm)', zIndex: 1000, whiteSpace: 'nowrap' }}>
+              <p style={{ fontSize: 13, color: 'var(--text-secondary)', fontWeight: 600 }}>
+                {issues.length === 0 ? 'No issues reported yet' : 'No issues match these filters'}
+              </p>
+            </div>
           )}
         </div>
 
