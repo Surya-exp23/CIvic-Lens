@@ -173,7 +173,7 @@ export default function DashboardPage() {
                 <Menu size={24} />
               </button>
               <div>
-                <h1 style={{ fontFamily: 'var(--font-playfair)', fontSize: 28, fontWeight: 900, letterSpacing: '-0.02em', marginBottom: 4 }}>
+                <h1 style={{ fontFamily: 'var(--font-manrope)', fontSize: 28, fontWeight: 900, letterSpacing: '-0.02em', marginBottom: 4 }}>
                   {greeting}, {user?.name?.split(' ')[0]}
                 </h1>
                 <p style={{ color: 'var(--text-secondary)', fontSize: 14 }}>Here's the status of your reported issues.</p>

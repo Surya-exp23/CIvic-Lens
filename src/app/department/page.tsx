@@ -207,7 +207,7 @@ export default function DepartmentPage() {
             <Menu size={24} />
           </button>
           <div>
-            <h1 style={{ fontFamily: 'var(--font-playfair)', fontSize: 32, fontWeight: 900, letterSpacing: '-0.02em', marginBottom: 4 }}>Department Portal</h1>
+            <h1 style={{ fontFamily: 'var(--font-manrope)', fontSize: 32, fontWeight: 900, letterSpacing: '-0.02em', marginBottom: 4 }}>Department Portal</h1>
             <p style={{ color: 'var(--text-secondary)', fontSize: 14 }}>Manage issues routed to your department for execution.</p>
           </div>
         </div>

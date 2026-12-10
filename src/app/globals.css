@@ -1,38 +1,38 @@
 @import "tailwindcss";
 
 /* ==========================================
-   CivicLens — Minimalist B&W Design System
+   CivicLens — Warm Civic Design System (matches the landing page)
    Light mode is the default.
    ========================================== */
 
 :root {
   /* ─── Light mode (default) ─────────────── */
-  --bg:             #FAFAFA;
-  --surface:        #FFFFFF;
-  --surface-2:      #F5F5F5;
-  --surface-3:      #EBEBEB;
-  --border:         #E0E0E0;
-  --border-subtle:  #EFEFEF;
-  --text-primary:   #0A0A0A;
-  --text-secondary: #5C5C5C;
-  --text-muted:     #A0A0A0;
+  --bg: #FAF8F4;
+  --surface: #FFFFFF;
+  --surface-2: #F3EFE7;
+  --surface-3: #E9E2D4;
+  --border: #E7E2D9;
+  --border-subtle: #F0EBE1;
+  --text-primary: #12263A;
+  --text-secondary: #41566B;
+  --text-muted: #5B6B7A;
 
-  /* Accent — single crisp black, no colour noise */
-  --accent:         #0A0A0A;
-  --accent-hover:   #2A2A2A;
-  --accent-dim:     rgba(10, 10, 10, 0.07);
-  --accent-2:       #404040;
-  --accent-2-dim:   rgba(64, 64, 64, 0.07);
+  /* Accent — deep green primary, navy secondary */
+  --accent: #1B6B4A;
+  --accent-hover: #145239;
+  --accent-dim: rgba(27, 107, 74, 0.08);
+  --accent-2: #12263A;
+  --accent-2-dim: rgba(18, 38, 58, 0.07);
 
   /* Section adaptive tokens */
-  --cta-bg:             rgba(255, 255, 255, 0.97);
-  --cta-border:         rgba(10, 10, 10, 0.12);
-  --cta-glow-a:         rgba(10, 10, 10, 0.04);
-  --cta-glow-b:         rgba(10, 10, 10, 0.03);
-  --feature-card-bg:    rgba(0, 0, 0, 0.02);
-  --feature-card-border-b: rgba(10, 10, 10, 0.15);
-  --feature-card-border-c: rgba(10, 10, 10, 0.1);
-  --section-dot:        rgba(10, 10, 10, 0.04);
+  --cta-bg: rgba(255, 255, 255, 0.97);
+  --cta-border: rgba(27, 107, 74, 0.18);
+  --cta-glow-a: rgba(27, 107, 74, 0.06);
+  --cta-glow-b: rgba(18, 38, 58, 0.04);
+  --feature-card-bg: rgba(27, 107, 74, 0.03);
+  --feature-card-border-b: rgba(27, 107, 74, 0.18);
+  --feature-card-border-c: rgba(18, 38, 58, 0.12);
+  --section-dot: rgba(18, 38, 58, 0.05);
 
   /* Semantic severity — keep functional colours only for data, not UI */
   --critical:     #DC2626;
@@ -41,47 +41,47 @@
   --high-dim:     rgba(234, 88, 12, 0.08);
   --medium:       #CA8A04;
   --medium-dim:   rgba(202, 138, 4, 0.08);
-  --low:          #16A34A;
-  --low-dim:      rgba(22, 163, 74, 0.08);
+  --low: #1B6B4A;
+  --low-dim: rgba(27, 107, 74, 0.08);
 
   /* Spacing & radius */
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 14px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
   --radius-xl: 20px;
 
   /* Elevation — pure greyscale shadows */
-  --shadow-sm:           0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.06);
-  --shadow-elevated:     0 4px 16px rgba(0,0,0,0.10), 0 2px 6px rgba(0,0,0,0.06);
-  --shadow-lg:           0 12px 40px rgba(0,0,0,0.12), 0 4px 12px rgba(0,0,0,0.07);
+  --shadow-sm: 0 1px 3px rgba(18,38,58,0.08), 0 1px 2px rgba(18,38,58,0.06);
+  --shadow-elevated: 0 4px 16px rgba(18,38,58,0.10), 0 2px 6px rgba(18,38,58,0.06);
+  --shadow-lg: 0 12px 40px rgba(18,38,58,0.14), 0 4px 12px rgba(18,38,58,0.08);
   --shadow-glow-blue:    none;
   --shadow-glow-critical:0 0 16px rgba(220, 38, 38, 0.18);
 
   /* Font */
-  --font-sans: var(--font-outfit), system-ui, -apple-system, sans-serif;
+  --font-sans: var(--font-manrope), system-ui, -apple-system, sans-serif;
 
   /* Alpha Backgrounds */
-  --surface-alpha: rgba(250, 250, 250, 0.90);
+  --surface-alpha: rgba(250, 248, 244, 0.92);
 }
 
 /* ─── Dark mode ─────────────────────────────
-   Pure black editorial — not blue-dark        */
+   Deep navy with green accent        */
 .dark {
-  --bg:             #0A0A0A;
-  --surface:        #111111;
-  --surface-2:      #1A1A1A;
-  --surface-3:      #242424;
-  --border:         #2E2E2E;
-  --border-subtle:  #1F1F1F;
-  --text-primary:   #F5F5F5;
-  --text-secondary: #A0A0A0;
-  --text-muted:     #5C5C5C;
+  --bg: #0E2233;
+  --surface: #132E44;
+  --surface-2: #18344C;
+  --surface-3: #1F4059;
+  --border: #24465F;
+  --border-subtle: #1B3A50;
+  --text-primary: #F4F1EA;
+  --text-secondary: #B9C6D2;
+  --text-muted: #8CA0B0;
 
-  --accent:         #F5F5F5;
-  --accent-hover:   #DDDDDD;
-  --accent-dim:     rgba(245, 245, 245, 0.08);
-  --accent-2:       #BBBBBB;
-  --accent-2-dim:   rgba(187, 187, 187, 0.08);
+  --accent: #3FA46F;
+  --accent-hover: #57B982;
+  --accent-dim: rgba(63, 164, 111, 0.14);
+  --accent-2: #D7DEE5;
+  --accent-2-dim: rgba(215, 222, 229, 0.10);
 
   --cta-bg:             rgba(17, 17, 17, 0.97);
   --cta-border:         rgba(245, 245, 245, 0.10);
@@ -96,7 +96,7 @@
   --shadow-elevated: 0 4px 16px rgba(0,0,0,0.6), 0 2px 6px rgba(0,0,0,0.4);
   --shadow-lg:       0 12px 40px rgba(0,0,0,0.7), 0 4px 12px rgba(0,0,0,0.5);
 
-  --surface-alpha: rgba(10, 10, 10, 0.90);
+  --surface-alpha: rgba(14, 34, 51, 0.92);
 }
 
 /* ==========================================
@@ -180,7 +180,7 @@ body {
   gap: 8px;
   font-size: 14px;
   font-weight: 600;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-md);
   cursor: pointer;
   transition: all 180ms ease;
   border: none;
@@ -190,10 +190,10 @@ body {
 }
 
 .btn-primary {
-  background: var(--text-primary);
-  color: var(--bg);
+  background: var(--accent);
+  color: #FFFFFF;
   padding: 10px 20px;
-  border: 1px solid var(--text-primary);
+  border: 1px solid var(--accent);
 }
 .btn-primary:hover {
   background: var(--accent-hover);
@@ -218,7 +218,8 @@ body {
 }
 .btn-secondary:hover {
   background: var(--surface-2);
-  border-color: var(--text-primary);
+  border-color: var(--accent);
+  color: var(--accent-hover);
 }
 
 .btn-outline {
@@ -229,7 +230,8 @@ body {
 }
 .btn-outline:hover {
   background: var(--surface-2);
-  border-color: var(--text-primary);
+  border-color: var(--accent);
+  color: var(--accent-hover);
 }
 
 .btn-ghost {
@@ -520,4 +522,21 @@ body {
   .landing-rise, .landing-float { animation: none; }
   .reveal { opacity: 1; transform: none; transition: none; }
   .landing-card, .landing-card img, .landing-btn, .landing-hero-media > img { transition: none; }
+}
+
+/* FlipText — characters flip in one by one */
+.flip-char {
+  display: inline-block;
+  position: relative;
+  transform-style: preserve-3d;
+  transform-origin: 50% 100%;
+  animation: flip-char-in var(--flip-duration, 2.2s) cubic-bezier(0.22, 1, 0.36, 1) var(--flip-delay, 0s) var(--flip-iteration, 1) both;
+}
+@keyframes flip-char-in {
+  0% { opacity: 0; transform: rotateX(90deg); }
+  55% { opacity: 1; transform: rotateX(-14deg); }
+  100% { opacity: 1; transform: rotateX(0deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .flip-char { animation: none; }
 }

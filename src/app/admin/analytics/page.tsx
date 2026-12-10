@@ -79,7 +79,7 @@ export default function AdminAnalyticsPage() {
       {/* Main content */}
       <main style={{ flex: 1, marginLeft: 220, padding: 32, overflowY: 'auto' }}>
         <div style={{ marginBottom: 32 }}>
-          <h1 style={{ fontFamily: 'var(--font-playfair)', fontSize: 32, fontWeight: 900, letterSpacing: '-0.02em', marginBottom: 4 }}>Deep Analytics</h1>
+          <h1 style={{ fontFamily: 'var(--font-manrope)', fontSize: 32, fontWeight: 900, letterSpacing: '-0.02em', marginBottom: 4 }}>Deep Analytics</h1>
           <p style={{ color: 'var(--text-secondary)', fontSize: 14 }}>Comprehensive breakdown of civic performance metrics.</p>
         </div>
 

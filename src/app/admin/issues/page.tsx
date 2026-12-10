@@ -85,7 +85,7 @@ export default function AdminIssuesPage() {
       <main style={{ flex: 1, marginLeft: 220, padding: 32, overflowY: 'auto' }}>
         <div style={{ marginBottom: 32, display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end' }}>
           <div>
-            <h1 style={{ fontFamily: 'var(--font-playfair)', fontSize: 32, fontWeight: 900, letterSpacing: '-0.02em', marginBottom: 4 }}>Issues Queue</h1>
+            <h1 style={{ fontFamily: 'var(--font-manrope)', fontSize: 32, fontWeight: 900, letterSpacing: '-0.02em', marginBottom: 4 }}>Issues Queue</h1>
             <p style={{ color: 'var(--text-secondary)', fontSize: 14 }}>Manage and track all reported civic issues.</p>
           </div>
           <div style={{ display: 'flex', gap: 12 }}>

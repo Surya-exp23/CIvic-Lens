@@ -202,7 +202,7 @@ export default function AdminPage() {
             <Menu size={24} />
           </button>
           <div>
-            <h1 style={{ fontFamily: 'var(--font-playfair)', fontSize: 32, fontWeight: 900, letterSpacing: '-0.02em', marginBottom: 4 }}>Command Center</h1>
+            <h1 style={{ fontFamily: 'var(--font-manrope)', fontSize: 32, fontWeight: 900, letterSpacing: '-0.02em', marginBottom: 4 }}>Command Center</h1>
             <p style={{ color: 'var(--text-secondary)', fontSize: 14 }}>Real-time overview of all civic issues across the city.</p>
           </div>
         </div>

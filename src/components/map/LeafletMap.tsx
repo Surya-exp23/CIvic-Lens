@@ -89,7 +89,7 @@ export default function LeafletMap({ issues, onIssueSelect }: LeafletMapProps) {
           }}
         >
           <Popup>
-            <div style={{ fontFamily: 'var(--font-outfit), sans-serif', minWidth: 160 }}>
+            <div style={{ fontFamily: 'var(--font-manrope), sans-serif', minWidth: 160 }}>
               <p style={{ fontWeight: 700, marginBottom: 4, textTransform: 'capitalize' }}>
                 {(issue.category || 'Issue').replace('_', ' ')}
               </p>

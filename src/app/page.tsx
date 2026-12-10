@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { ArrowRight, MapPin, CheckCircle2 } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { useAuth } from '@/context/AuthContext';
+import { FlipText } from '@/components/FlipText';
 
 // Animated counter hook
 function useCounter(target: number, duration = 1200) {
@@ -100,6 +101,15 @@ export default function LandingPage() {
   const router = useRouter();
   const { user, loading: authLoading } = useAuth();
   const [scrolled, setScrolled] = useState(false);
+  const headlineWords = ['impact', 'idea', 'solution', 'responsibility', 'vision'];
+  const [wordIndex, setWordIndex] = useState(0);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setWordIndex(i => (i + 1) % headlineWords.length);
+    }, 2400);
+    return () => clearInterval(timer);
+  }, []);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -147,8 +157,14 @@ export default function LandingPage() {
         <div className="md:grid-cols-1" style={{ maxWidth: 1200, margin: '0 auto', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 56, alignItems: 'center' }}>
           <div className="landing-rise">
             <p style={{ fontSize: 12, fontWeight: 800, letterSpacing: '0.12em', color: C.green, marginBottom: 18 }}>AI-POWERED CIVIC REPORTING</p>
-            <h1 style={{ fontSize: 'clamp(38px, 4.6vw, 58px)', fontWeight: 800, lineHeight: 1.08, letterSpacing: '-0.03em', marginBottom: 20 }}>
-              See the problem.<br />Understand the impact.
+            <h1 style={{ fontSize: 'clamp(38px, 4.6vw, 58px)', fontWeight: 800, lineHeight: 1.08, letterSpacing: '-0.03em', marginBottom: 20, minHeight: '3.24em' }}>
+              See the problem.<br />
+              Understand the{' '}
+              <span style={{ color: C.green }}>
+                <FlipText key={headlineWords[wordIndex]} duration={0.65} loop={false}>
+                  {headlineWords[wordIndex]}
+                </FlipText>
+              </span>.
             </h1>
             <p style={{ fontSize: 17, color: C.muted, lineHeight: 1.65, maxWidth: 480, marginBottom: 32 }}>
               CivicLens helps residents report local issues, track fixes, and stay informed on how your neighbourhood is improving — all in one place, built together with your community.
