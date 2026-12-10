@@ -101,7 +101,7 @@ export default function LandingPage() {
   const router = useRouter();
   const { user, loading: authLoading } = useAuth();
   const [scrolled, setScrolled] = useState(false);
-  const headlineWords = ['impact', 'idea', 'solution', 'responsibility', 'vision'];
+  const headlineWords = ['impact', 'outcome', 'solution', 'responsibility', 'vision'];
   const [wordIndex, setWordIndex] = useState(0);
 
   useEffect(() => {

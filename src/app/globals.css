@@ -540,3 +540,66 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .flip-char { animation: none; }
 }
+
+/* Map pins — modern teardrop markers with category glyphs */
+.leaflet-div-icon.map-pin-wrap {
+  background: transparent;
+  border: none;
+}
+.map-pin {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-origin: 50% 100%;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  cursor: pointer;
+}
+.map-pin:hover {
+  transform: scale(1.14);
+}
+.map-pin-body {
+  display: block;
+  filter: drop-shadow(0 6px 10px rgba(18, 38, 58, 0.35));
+}
+.map-pin-glyph {
+  position: absolute;
+  top: 39%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  pointer-events: none;
+}
+.map-pin.is-resolved {
+  opacity: 0.88;
+}
+.map-pin-pulse {
+  position: absolute;
+  left: 50%;
+  bottom: 1px;
+  width: 16px;
+  height: 16px;
+  margin-left: -8px;
+  border-radius: 50%;
+  opacity: 0.45;
+  animation: map-pin-pulse 1.8s ease-out infinite;
+  pointer-events: none;
+}
+@keyframes map-pin-pulse {
+  0% { transform: scale(0.5); opacity: 0.5; }
+  100% { transform: scale(2.4); opacity: 0; }
+}
+.leaflet-popup-content-wrapper {
+  border-radius: 14px;
+  box-shadow: 0 14px 34px rgba(18, 38, 58, 0.18);
+}
+.leaflet-popup-content {
+  margin: 14px 16px;
+  line-height: 1.45;
+}
+.leaflet-container {
+  font-family: var(--font-manrope), sans-serif;
+}
+@media (prefers-reduced-motion: reduce) {
+  .map-pin-pulse { animation: none; opacity: 0; }
+  .map-pin { transition: none; }
+}
