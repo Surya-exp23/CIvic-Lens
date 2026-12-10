@@ -111,6 +111,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 88px;
 }
 
 body {
@@ -429,4 +430,94 @@ body {
 
 .breathing-marker {
   animation: map-marker-breathe 2.5s infinite ease-in-out;
+}
+
+/* ==========================================
+   Landing interactions
+   ========================================== */
+.landing-nav {
+  transition: box-shadow 0.3s ease, background-color 0.3s ease;
+}
+.landing-nav.scrolled {
+  box-shadow: 0 10px 30px rgba(18, 38, 58, 0.10);
+}
+@keyframes landing-rise {
+  from { opacity: 0; transform: translateY(26px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.landing-rise {
+  animation: landing-rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes landing-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+.landing-float {
+  animation: landing-float 5s ease-in-out infinite;
+}
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.landing-card {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+}
+.landing-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(27, 107, 74, 0.35);
+  box-shadow: 0 18px 38px rgba(18, 38, 58, 0.12);
+}
+.landing-card img {
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.landing-card:hover img {
+  transform: scale(1.05);
+}
+.landing-report:hover {
+  transform: translateX(5px);
+}
+.landing-btn {
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease, color 0.25s ease;
+}
+.landing-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px rgba(27, 107, 74, 0.24);
+}
+.landing-btn:active {
+  transform: translateY(0) scale(0.98);
+}
+.landing-link {
+  transition: color 0.25s ease;
+}
+.landing-link:hover {
+  color: #1B6B4A !important;
+}
+.landing-link svg {
+  transition: transform 0.25s ease;
+}
+.landing-link:hover svg {
+  transform: translateX(4px);
+}
+.landing-hero-media {
+  overflow: hidden;
+  border-radius: 20px;
+}
+.landing-hero-media > img {
+  transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.landing-hero-media:hover > img {
+  transform: scale(1.035);
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .landing-rise, .landing-float { animation: none; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .landing-card, .landing-card img, .landing-btn, .landing-hero-media > img { transition: none; }
 }

@@ -3,7 +3,6 @@ import { Outfit, Playfair_Display, Manrope } from "next/font/google";
 import "./globals.css";
 import { AuthProvider } from "@/context/AuthContext";
 import { ThemeProvider } from "@/components/theme-provider";
-import { ThemeToggle } from "@/components/ThemeToggle";
 import NextTopLoader from 'nextjs-toploader';
 
 const outfit = Outfit({ subsets: ["latin"], variable: "--font-outfit" });
@@ -38,7 +37,6 @@ export default function RootLayout({
         <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false}>
           <AuthProvider>
             {children}
-            <ThemeToggle />
           </AuthProvider>
         </ThemeProvider>
       </body>

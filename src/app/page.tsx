@@ -1,5 +1,5 @@
 'use client';
-import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import Link from 'next/link';
 import { ArrowRight, MapPin, CheckCircle2 } from 'lucide-react';
 import { useRouter } from 'next/navigation';
@@ -34,6 +34,32 @@ function useCounter(target: number, duration = 1200) {
   return { count, ref };
 }
 
+
+// Fade-and-rise reveal when a block scrolls into view
+function Reveal({ children, delay = 0, style }: { children: ReactNode; delay?: number; style?: CSSProperties }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) {
+        setVisible(true);
+        observer.disconnect();
+      }
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <div ref={ref} className={'reveal' + (visible ? ' is-visible' : '')}
+      style={{ ...style, '--reveal-delay': delay + 'ms' } as CSSProperties}>
+      {children}
+    </div>
+  );
+}
 
 // Landing palette — warm civic (off-white, deep green, navy)
 const C = { bg: '#FAF8F4', surface: '#FFFFFF', ink: '#12263A', muted: '#5B6B7A', green: '#1B6B4A', greenDark: '#145239', line: '#E7E2D9', navy: '#0E2233' };
@@ -73,6 +99,14 @@ const footerCols = [
 export default function LandingPage() {
   const router = useRouter();
   const { user, loading: authLoading } = useAuth();
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
   
   useEffect(() => {
     if (!authLoading && user) {
@@ -92,9 +126,9 @@ export default function LandingPage() {
 
 
   return (
-    <div style={{ minHeight: '100vh', background: C.bg, color: C.ink, fontFamily: 'var(--font-manrope)', overflowX: 'hidden' }}>
+    <div style={{ minHeight: '100vh', background: C.bg, color: C.ink, fontFamily: 'var(--font-manrope)', overflowX: 'hidden', paddingTop: 72 }}>
       {/* Navbar */}
-      <nav style={{ position: 'sticky', top: 0, zIndex: 50, background: C.surface, borderBottom: '1px solid ' + C.line }}>
+      <nav className={'landing-nav' + (scrolled ? ' scrolled' : '')} style={{ position: 'fixed', top: 0, left: 0, right: 0, zIndex: 50, background: 'rgba(255,255,255,0.92)', backdropFilter: 'blur(12px)', WebkitBackdropFilter: 'blur(12px)', borderBottom: '1px solid ' + C.line }}>
         <div style={{ maxWidth: 1200, margin: '0 auto', padding: '0 24px', height: 72, display: 'flex', alignItems: 'center', gap: 28 }}>
           <Link href="/" style={{ display: 'flex', alignItems: 'center', gap: 9, textDecoration: 'none', color: C.ink }}>
             <span style={{ width: 34, height: 34, borderRadius: 9, background: C.green, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
@@ -102,21 +136,16 @@ export default function LandingPage() {
             </span>
             <span style={{ fontWeight: 800, fontSize: 20, letterSpacing: '-0.02em' }}>CivicLens</span>
           </Link>
-          <div className="md:hidden" style={{ display: 'flex', gap: 26 }}>
-            {[['Explore Map', '/explore'], ['How It Works', '#how-it-works'], ['Features', '#features'], ['Reports', '#reports']].map(([label, href]) => (
-              <Link key={href} href={href} style={{ fontSize: 14.5, fontWeight: 600, color: C.ink, textDecoration: 'none' }}>{label}</Link>
-            ))}
-          </div>
           <div style={{ flex: 1 }} />
-          <Link href="/login" style={{ fontSize: 14.5, fontWeight: 600, color: C.ink, textDecoration: 'none' }}>Log in</Link>
-          <Link href="/report" style={{ ...btnGreen, padding: '10px 18px', fontSize: 14 }}>Report an Issue</Link>
+          <Link href="/login" className="landing-link" style={{ fontSize: 14.5, fontWeight: 600, color: C.ink, textDecoration: 'none' }}>Log in</Link>
+          <Link href="/report" className="landing-btn" style={{ ...btnGreen, padding: '10px 18px', fontSize: 14 }}>Report an Issue</Link>
         </div>
       </nav>
 
       {/* Hero */}
-      <section style={{ padding: '72px 24px 84px' }}>
+      <section style={{ padding: '56px 24px 84px' }}>
         <div className="md:grid-cols-1" style={{ maxWidth: 1200, margin: '0 auto', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 56, alignItems: 'center' }}>
-          <div>
+          <div className="landing-rise">
             <p style={{ fontSize: 12, fontWeight: 800, letterSpacing: '0.12em', color: C.green, marginBottom: 18 }}>AI-POWERED CIVIC REPORTING</p>
             <h1 style={{ fontSize: 'clamp(38px, 4.6vw, 58px)', fontWeight: 800, lineHeight: 1.08, letterSpacing: '-0.03em', marginBottom: 20 }}>
               See the problem.<br />Understand the impact.
@@ -125,8 +154,8 @@ export default function LandingPage() {
               CivicLens helps residents report local issues, track fixes, and stay informed on how your neighbourhood is improving — all in one place, built together with your community.
             </p>
             <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', marginBottom: 36 }}>
-              <Link href="/report" style={btnGreen}>Get Started</Link>
-              <Link href="/explore" style={btnOutline}>Explore the map</Link>
+              <Link href="/report" className="landing-btn" style={btnGreen}>Get Started</Link>
+              <Link href="/explore" className="landing-btn" style={btnOutline}>Explore the map</Link>
             </div>
             <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
               <div style={{ display: 'flex' }}>
@@ -139,9 +168,11 @@ export default function LandingPage() {
               </p>
             </div>
           </div>
-          <div style={{ position: 'relative' }}>
-            <img src="/images/hero.svg" alt="Citizen reporting a civic issue" style={{ width: '100%', height: 500, objectFit: 'cover', borderRadius: 20, display: 'block' }} />
-            <div style={{ position: 'absolute', left: 24, bottom: 24, background: C.surface, borderRadius: 14, boxShadow: '0 12px 32px rgba(18,38,58,0.16)', padding: '14px 18px', display: 'flex', alignItems: 'center', gap: 12 }}>
+          <div className="landing-rise" style={{ position: 'relative', animationDelay: '140ms' }}>
+            <div className="landing-hero-media">
+              <img src="/images/hero.svg" alt="Citizen reporting a civic issue" style={{ width: '100%', height: 500, objectFit: 'cover', display: 'block' }} />
+            </div>
+            <div className="landing-float" style={{ position: 'absolute', left: 24, bottom: 24, background: C.surface, borderRadius: 14, boxShadow: '0 12px 32px rgba(18,38,58,0.16)', padding: '14px 18px', display: 'flex', alignItems: 'center', gap: 12 }}>
               <span style={{ width: 40, height: 40, borderRadius: '50%', background: '#E5F2EA', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
                 <CheckCircle2 size={20} color={C.green} />
               </span>
@@ -172,15 +203,18 @@ export default function LandingPage() {
       {/* How It Works */}
       <section id="how-it-works" style={{ padding: '88px 24px' }}>
         <div style={{ maxWidth: 1200, margin: '0 auto' }}>
-          <div style={{ textAlign: 'center', marginBottom: 48 }}>
+          <Reveal style={{ textAlign: 'center', marginBottom: 48 }}>
             <h2 style={h2}>How it works</h2>
             <p style={sub}>Simple steps to make your community better, from report to resolution.</p>
-          </div>
+          </Reveal>
           <div className="md:grid-cols-1" style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 20 }}>
             {steps.map((s, i) => (
-              <div key={s.title} style={card}>
+              <Reveal key={s.title} delay={i * 90} style={{ height: '100%' }}>
+              <div className="landing-card" style={{ ...card, height: '100%' }}>
                 <div style={{ position: 'relative' }}>
-                  <img src={s.img} alt="" style={cardImg} />
+                  <div style={{ overflow: 'hidden' }}>
+                    <img src={s.img} alt="" style={cardImg} />
+                  </div>
                   <span style={{ position: 'absolute', left: 14, bottom: -13, width: 28, height: 28, borderRadius: '50%', background: C.green, color: '#fff', fontSize: 13.5, fontWeight: 800, display: 'flex', alignItems: 'center', justifyContent: 'center', border: '2px solid #fff' }}>{i + 1}</span>
                 </div>
                 <div style={{ padding: '24px 18px 20px' }}>
@@ -188,6 +222,7 @@ export default function LandingPage() {
                   <p style={cardText}>{s.text}</p>
                 </div>
               </div>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -196,19 +231,21 @@ export default function LandingPage() {
       {/* Features */}
       <section id="features" style={{ padding: '88px 24px', background: C.surface, borderTop: '1px solid ' + C.line, borderBottom: '1px solid ' + C.line }}>
         <div style={{ maxWidth: 1200, margin: '0 auto' }}>
-          <div style={{ textAlign: 'center', marginBottom: 48 }}>
+          <Reveal style={{ textAlign: 'center', marginBottom: 48 }}>
             <h2 style={h2}>Features</h2>
             <p style={sub}>Everything you need to keep your community informed and responsive.</p>
-          </div>
+          </Reveal>
           <div className="md:grid-cols-1" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 20 }}>
-            {featureCards.map(f => (
-              <div key={f.title} style={card}>
+            {featureCards.map((f, i) => (
+              <Reveal key={f.title} delay={i * 90} style={{ height: '100%' }}>
+              <div className="landing-card" style={{ ...card, height: '100%' }}>
                 <img src={f.img} alt="" style={cardImg} />
                 <div style={{ padding: '20px 20px 22px' }}>
                   <h3 style={cardTitle}>{f.title}</h3>
                   <p style={cardText}>{f.text}</p>
                 </div>
               </div>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -222,13 +259,14 @@ export default function LandingPage() {
               <h2 style={h2}>Recent reports near you</h2>
               <p style={sub}>Real issues reported by residents, updated as departments act on them.</p>
             </div>
-            <Link href="/explore" style={{ fontSize: 14.5, fontWeight: 700, color: C.green, textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+            <Link href="/explore" className="landing-link" style={{ fontSize: 14.5, fontWeight: 700, color: C.green, textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: 6 }}>
               View all reports <ArrowRight size={16} />
             </Link>
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
-            {reports.map(r => (
-              <div key={r.title} style={{ ...card, display: 'flex', alignItems: 'center', gap: 18, padding: 14 }}>
+            {reports.map((r, i) => (
+              <Reveal key={r.title} delay={i * 90}>
+              <div className="landing-card landing-report" style={{ ...card, display: 'flex', alignItems: 'center', gap: 18, padding: 14 }}>
                 <img src={r.img} alt="" style={{ width: 118, height: 82, objectFit: 'cover', borderRadius: 10, flexShrink: 0 }} />
                 <div style={{ flex: 1, minWidth: 0 }}>
                   <p style={{ fontSize: 16, fontWeight: 700, marginBottom: 4 }}>{r.title}</p>
@@ -236,6 +274,7 @@ export default function LandingPage() {
                 </div>
                 <span style={{ background: r.badge[0], color: r.badge[1], fontSize: 12.5, fontWeight: 700, padding: '6px 13px', borderRadius: 999, flexShrink: 0 }}>{r.status}</span>
               </div>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -243,7 +282,8 @@ export default function LandingPage() {
 
       {/* Testimonial */}
       <section style={{ padding: '0 24px 88px' }}>
-        <div className="md:flex-col" style={{ maxWidth: 900, margin: '0 auto', background: C.surface, border: '1px solid ' + C.line, borderRadius: 16, boxShadow: '0 2px 10px rgba(18,38,58,0.05)', padding: '36px 40px', display: 'flex', gap: 24, alignItems: 'flex-start' }}>
+        <Reveal>
+        <div className="md:flex-col landing-card" style={{ maxWidth: 900, margin: '0 auto', background: C.surface, border: '1px solid ' + C.line, borderRadius: 16, boxShadow: '0 2px 10px rgba(18,38,58,0.05)', padding: '36px 40px', display: 'flex', gap: 24, alignItems: 'flex-start' }}>
           <img src="/images/testimonial.svg" alt="Priya Sharma" style={{ width: 64, height: 64, borderRadius: '50%', flexShrink: 0 }} />
           <div>
             <p style={{ fontSize: 17.5, lineHeight: 1.65, marginBottom: 14 }}>“CivicLens made it so easy to report the drain issue near our school. I received updates the whole way and it was fixed within 3 days. Finally a platform that listens to us.”</p>
@@ -251,13 +291,16 @@ export default function LandingPage() {
             <p style={{ fontSize: 13, color: C.muted }}>Resident, Sardarpura · Verified citizen</p>
           </div>
         </div>
+        </Reveal>
       </section>
 
       {/* CTA */}
       <section style={{ background: C.green, padding: '72px 24px', textAlign: 'center' }}>
+        <Reveal>
         <h2 style={{ color: '#fff', fontSize: 'clamp(28px, 3.6vw, 40px)', fontWeight: 800, letterSpacing: '-0.02em', marginBottom: 12 }}>Help fix your neighbourhood</h2>
         <p style={{ color: '#CFE5D6', fontSize: 16, marginBottom: 30 }}>Join thousands of residents keeping their city accountable and responsive.</p>
-        <Link href="/report" style={{ ...btnGreen, background: '#fff', color: C.greenDark }}>Report an Issue</Link>
+        <Link href="/report" className="landing-btn" style={{ ...btnGreen, background: '#fff', color: C.greenDark }}>Report an Issue</Link>
+        </Reveal>
       </section>
 
       {/* Footer */}
