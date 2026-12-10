@@ -8,7 +8,7 @@ interface Step {
 }
 
 const ROAD_PATH =
-  'M-190 170 C 90 40, 520 6, 706 138 C 892 270, 706 372, 504 396 C 302 420, 238 514, 432 604 C 626 694, 972 646, 1152 556 C 1272 496, 1360 520, 1440 606';
+  'M-190 162 C 90 69, 520 44, 706 139 C 892 234, 706 308, 504 325 C 302 342, 238 410, 432 475 C 626 539, 972 505, 1152 440 C 1272 397, 1360 414, 1440 476';
 const STOPS = [0.16, 0.42, 0.68, 0.88];
 
 // Scroll-driven "how it works": a top-view dump truck drives a winding road
@@ -126,7 +126,7 @@ export default function HowItWorksRoad({ steps }: { steps: Step[] }) {
   return (
     <div ref={rootRef} className="how-pin">
       <div className="how-stage">
-        <svg className="how-road" viewBox="0 0 1240 820" fill="none" aria-hidden="true">
+        <svg className="how-road" viewBox="0 0 1240 640" fill="none" aria-hidden="true">
           <path d={ROAD_PATH} stroke="#E9E1CF" strokeWidth="36" strokeLinecap="round" />
           <path
             className="how-road-progress"
