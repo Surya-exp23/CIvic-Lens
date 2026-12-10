@@ -5,6 +5,7 @@ import { ArrowRight, MapPin, CheckCircle2 } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { useAuth } from '@/context/AuthContext';
 import { FlipText } from '@/components/FlipText';
+import HowItWorksRoad from '@/components/HowItWorksRoad';
 
 // Animated counter hook
 function useCounter(target: number, duration = 1200) {
@@ -217,31 +218,12 @@ export default function LandingPage() {
       </section>
 
       {/* How It Works */}
-      <section id="how-it-works" style={{ padding: '88px 24px' }}>
-        <div style={{ maxWidth: 1200, margin: '0 auto' }}>
-          <Reveal style={{ textAlign: 'center', marginBottom: 48 }}>
-            <h2 style={h2}>How it works</h2>
-            <p style={sub}>Simple steps to make your community better, from report to resolution.</p>
-          </Reveal>
-          <div className="md:grid-cols-1" style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 20 }}>
-            {steps.map((s, i) => (
-              <Reveal key={s.title} delay={i * 90} style={{ height: '100%' }}>
-              <div className="landing-card" style={{ ...card, height: '100%' }}>
-                <div style={{ position: 'relative' }}>
-                  <div style={{ overflow: 'hidden' }}>
-                    <img src={s.img} alt="" style={cardImg} />
-                  </div>
-                  <span style={{ position: 'absolute', left: 14, bottom: -13, width: 28, height: 28, borderRadius: '50%', background: C.green, color: '#fff', fontSize: 13.5, fontWeight: 800, display: 'flex', alignItems: 'center', justifyContent: 'center', border: '2px solid #fff' }}>{i + 1}</span>
-                </div>
-                <div style={{ padding: '24px 18px 20px' }}>
-                  <h3 style={cardTitle}>{s.title}</h3>
-                  <p style={cardText}>{s.text}</p>
-                </div>
-              </div>
-              </Reveal>
-            ))}
-          </div>
-        </div>
+      <section id="how-it-works">
+        <Reveal style={{ textAlign: 'center', padding: '88px 24px 8px' }}>
+          <h2 style={h2}>How it works</h2>
+          <p style={sub}>Simple steps to make your community better, from report to resolution.</p>
+        </Reveal>
+        <HowItWorksRoad steps={steps} />
       </section>
 
       {/* Features */}

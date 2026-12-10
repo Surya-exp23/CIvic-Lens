@@ -603,3 +603,102 @@ body {
   .map-pin-pulse { animation: none; opacity: 0; }
   .map-pin { transition: none; }
 }
+
+/* How It Works — GSAP road journey (stage scales as one piece via cqw) */
+.how-pin {
+  position: relative;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.how-stage {
+  position: relative;
+  flex: none;
+  width: min(100vw, calc((100vh - 150px) * 1280 / 820));
+  aspect-ratio: 1280 / 820;
+  container-type: inline-size;
+  background:
+    radial-gradient(circle at 12% 88%, rgba(27, 107, 74, 0.1), transparent 26%),
+    radial-gradient(circle at 88% 10%, rgba(232, 163, 61, 0.12), transparent 24%),
+    radial-gradient(#e3dccb 1.6px, transparent 1.7px);
+  background-size: auto, auto, 34px 34px;
+}
+.how-road {
+  position: absolute;
+  left: 50%;
+  top: 52%;
+  transform: translate(-50%, -50%);
+  width: 106%;
+  z-index: 1;
+}
+.how-card {
+  position: absolute;
+  width: 27.2cqw;
+  z-index: 4;
+  background: #fff;
+  border: 1px solid #e7e2d9;
+  border-radius: 1.4cqw;
+  box-shadow: 0 20px 44px rgba(18, 38, 58, 0.16);
+  will-change: transform, opacity;
+}
+.how-card::after {
+  content: "";
+  position: absolute;
+  width: 1.35cqw;
+  height: 1.35cqw;
+  background: #fff;
+  transform: rotate(45deg);
+  z-index: -1;
+}
+.how-card-1 { left: 2%; top: 15%; }
+.how-card-1::after { top: -0.68cqw; left: 60%; border-top: 1px solid #e7e2d9; border-left: 1px solid #e7e2d9; }
+.how-card-2 { right: 2%; top: 15%; }
+.how-card-2::after { left: -0.68cqw; top: 60%; border-left: 1px solid #e7e2d9; border-bottom: 1px solid #e7e2d9; }
+.how-card-3 { left: 1.5%; top: 55%; }
+.how-card-3::after { right: -0.68cqw; top: 56%; border-top: 1px solid #e7e2d9; border-right: 1px solid #e7e2d9; }
+.how-card-4 { right: 3%; top: 58%; }
+.how-card-4::after { right: -0.68cqw; top: 28%; border-top: 1px solid #e7e2d9; border-right: 1px solid #e7e2d9; }
+.how-media {
+  height: 9.2cqw;
+  position: relative;
+  border-radius: 1.4cqw 1.4cqw 0 0;
+}
+.how-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  border-radius: 1.4cqw 1.4cqw 0 0;
+}
+.how-num {
+  position: absolute;
+  left: 1.25cqw;
+  bottom: -1.17cqw;
+  width: 2.5cqw;
+  height: 2.5cqw;
+  border-radius: 50%;
+  background: #1b6b4a;
+  color: #fff;
+  font-weight: 800;
+  font-size: 1.17cqw;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0.23cqw solid #fff;
+  z-index: 2;
+}
+.how-body { padding: 2cqw 1.56cqw 1.56cqw; }
+.how-body h3 { font-size: 1.4cqw; font-weight: 800; letter-spacing: -0.01em; margin-bottom: 0.55cqw; color: #12263a; }
+.how-body p { font-size: 1.09cqw; color: #5b6b7a; line-height: 1.62; }
+.how-truck {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 8.8cqw;
+  z-index: 7;
+  filter: drop-shadow(0 12px 14px rgba(18, 38, 58, 0.28));
+  will-change: transform;
+  pointer-events: none;
+}
