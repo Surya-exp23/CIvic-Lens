@@ -127,21 +127,21 @@ export default function HowItWorksRoad({ steps }: { steps: Step[] }) {
     <div ref={rootRef} className="how-pin">
       <div className="how-stage">
         <svg className="how-road" viewBox="0 0 1240 640" fill="none" aria-hidden="true">
-          <path d={ROAD_PATH} stroke="#E9E1CF" strokeWidth="36" strokeLinecap="round" />
+          <path d={ROAD_PATH} stroke="#E9E1CF" strokeWidth="26" strokeLinecap="round" />
           <path
             className="how-road-progress"
             d={ROAD_PATH}
             stroke="#1B6B4A"
-            strokeWidth="36"
+            strokeWidth="26"
             strokeLinecap="round"
             opacity="0.18"
           />
-          <path d={ROAD_PATH} stroke="#FFFFFF" strokeWidth="3.5" strokeLinecap="round" strokeDasharray="1 16" />
+          <path d={ROAD_PATH} stroke="#FFFFFF" strokeWidth="3" strokeLinecap="round" strokeDasharray="1 16" />
           <path
             className="how-progress-line"
             d={ROAD_PATH}
             stroke="#1B6B4A"
-            strokeWidth="5"
+            strokeWidth="4"
             strokeLinecap="round"
             style={{ filter: 'drop-shadow(0 0 6px rgba(27,107,74,.55))' }}
           />
