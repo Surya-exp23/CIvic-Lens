@@ -28,18 +28,45 @@ app.use(cors({
 app.use(express.json());
 app.use(cookieParser());
 
-// Database connection
-const connectDB = async () => {
-  if (mongoose.connection.readyState >= 1) return;
-  try {
-    await mongoose.connect(process.env.MONGODB_URI as string);
-    logger.info('MongoDB connected successfully');
-  } catch (error) {
-    logger.error('MongoDB connection error:', error);
+// Database connection — cached promise so warm invocations reuse it,
+// and requests wait for it instead of buffering queries into a timeout.
+let dbPromise: Promise<typeof mongoose> | null = null;
+
+const connectDB = (): Promise<typeof mongoose> => {
+  if (mongoose.connection.readyState === 1) return Promise.resolve(mongoose);
+  if (!dbPromise) {
+    dbPromise = mongoose
+      .connect(process.env.MONGODB_URI as string, { serverSelectionTimeoutMS: 8000 })
+      .then((m) => {
+        logger.info('MongoDB connected successfully');
+        return m;
+      })
+      .catch((error) => {
+        dbPromise = null; // let the next request retry
+        logger.error('MongoDB connection error:', error);
+        throw error;
+      });
   }
+  return dbPromise;
 };
 // Connect to DB immediately for serverless warm up
-connectDB();
+connectDB().catch(() => {});
+
+// Wait for the DB before handling API routes (health check stays instant)
+app.use('/api', async (req, res, next) => {
+  if (req.path === '/health') return next();
+  try {
+    await connectDB();
+    next();
+  } catch {
+    res.status(503).json({
+      error: {
+        code: 'DB_UNAVAILABLE',
+        message: 'Database is temporarily unavailable. Please try again shortly.',
+      },
+    });
+  }
+});
 
 // Routes
 app.use('/api/auth', authRoutes);
