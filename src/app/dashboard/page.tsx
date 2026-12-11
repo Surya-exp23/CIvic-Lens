@@ -3,11 +3,12 @@ import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { MapPin, Plus, Bell, LogOut, Map, List, User, AlertTriangle, CheckCircle2, Clock, TrendingUp, Menu, X } from 'lucide-react';
+import { MapPin, Plus, Bell, AlertTriangle, CheckCircle2, Clock, TrendingUp } from 'lucide-react';
 import { apiClient } from '@/lib/apiClient';
 import { useAuth } from '@/context/AuthContext';
 import { PriorityGauge } from '@/components/ui/PriorityGauge';
 import { StatusTimeline } from '@/components/ui/StatusTimeline';
+import CitizenSidebar from '@/components/layout/CitizenSidebar';
 
 const SEVERITY_COLOR: Record<string, string> = { critical: 'var(--critical)', high: 'var(--high)', medium: 'var(--medium)', low: 'var(--low)' };
 
@@ -60,13 +61,12 @@ function StatCard({ value, label, icon, color }: any) {
 }
 
 export default function DashboardPage() {
-  const { user, logout, loading: authLoading } = useAuth();
+  const { user, loading: authLoading } = useAuth();
   const router = useRouter();
   const [reports, setReports] = useState<any[]>([]);
   const [notifications, setNotifications] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [showNotifs, setShowNotifs] = useState(false);
-  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const [unreadCount, setUnreadCount] = useState(0);
 
   useEffect(() => {
@@ -93,11 +93,6 @@ export default function DashboardPage() {
 
   if (authLoading) return null;
 
-  const handleLogout = async () => {
-    await logout();
-    router.push('/');
-  };
-
   const resolved = reports.filter(r => r.status === 'resolved').length;
   const pending = reports.filter(r => r.status !== 'resolved').length;
 
@@ -109,69 +104,13 @@ export default function DashboardPage() {
       {/* Sidebar navigation */}
       <div style={{ display: 'flex', minHeight: '100vh' }}>
         
-        {/* Mobile Sidebar Overlay */}
-        {isSidebarOpen && (
-          <div 
-            className="md:block" 
-            style={{ display: 'none', position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.5)', zIndex: 90 }}
-            onClick={() => setIsSidebarOpen(false)}
-          />
-        )}
-
-        {/* Sidebar */}
-        <aside className={`mobile-sidebar ${isSidebarOpen ? 'open' : ''}`} style={{ width: 220, flexShrink: 0, background: 'var(--surface)', borderRight: '1px solid var(--border)', display: 'flex', flexDirection: 'column', padding: '24px 16px', position: 'fixed', top: 0, bottom: 0, left: 0, zIndex: 100 }}>
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 32 }}>
-            <Link href="/dashboard" style={{ display: 'flex', alignItems: 'center', gap: 8, textDecoration: 'none' }}>
-              <img src="/Untitled-2.svg" alt="CivicLens Logo" style={{ width: 30, height: 30 }} />
-              <span style={{ fontWeight: 800, fontSize: 16 }}>CivicLens</span>
-            </Link>
-            <button className="md:block" style={{ display: 'none', background: 'none', border: 'none', color: 'var(--text-secondary)', cursor: 'pointer' }} onClick={() => setIsSidebarOpen(false)}>
-              <X size={20} />
-            </button>
-          </div>
-
-          <nav style={{ display: 'flex', flexDirection: 'column', gap: 4, flex: 1 }}>
-            {[
-              { href: '/dashboard', icon: <List size={16} />, label: 'Dashboard', active: true },
-              { href: '/explore', icon: <Map size={16} />, label: 'Explore Map' },
-              { href: '/report', icon: <Plus size={16} />, label: 'Report Issue' },
-              { href: '/profile', icon: <User size={16} />, label: 'Profile' },
-            ].map(item => (
-              <Link key={item.href} href={item.href}
-                style={{
-                  display: 'flex', alignItems: 'center', gap: 10, padding: '10px 12px', borderRadius: 8, textDecoration: 'none',
-                  background: item.active ? 'var(--accent-dim)' : 'transparent',
-                  color: item.active ? 'var(--accent)' : 'var(--text-secondary)',
-                  fontWeight: item.active ? 700 : 500, fontSize: 14,
-                  transition: 'all 0.15s ease',
-                }}
-              >
-                {item.icon}
-                {item.label}
-              </Link>
-            ))}
-          </nav>
-
-          <div style={{ marginTop: 'auto' }}>
-            <div style={{ padding: '12px', borderRadius: 10, background: 'var(--surface-2)', marginBottom: 12 }}>
-              <p style={{ fontSize: 13, fontWeight: 600, color: 'var(--text-primary)', marginBottom: 2 }}>{user?.name}</p>
-              <p style={{ fontSize: 11, color: 'var(--text-muted)' }}>{user?.email}</p>
-            </div>
-            <button onClick={handleLogout} className="btn btn-ghost" style={{ width: '100%', justifyContent: 'flex-start', gap: 8, color: 'var(--text-muted)' }}>
-              <LogOut size={14} />
-              Sign out
-            </button>
-          </div>
-        </aside>
+        <CitizenSidebar active="/dashboard" />
 
         {/* Main content */}
-        <main className="mobile-main" style={{ flex: 1, marginLeft: 220, padding: '32px 40px' }}>
+        <main className="mobile-main" style={{ flex: 1, minWidth: 0, padding: '32px 40px' }}>
           {/* Header */}
           <header style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 40 }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
-              <button className="md:block" style={{ display: 'none', background: 'none', border: 'none', color: 'var(--text-primary)', cursor: 'pointer' }} onClick={() => setIsSidebarOpen(true)}>
-                <Menu size={24} />
-              </button>
               <div>
                 <h1 style={{ fontFamily: 'var(--font-manrope)', fontSize: 28, fontWeight: 900, letterSpacing: '-0.02em', marginBottom: 4 }}>
                   {greeting}, {user?.name?.split(' ')[0]}

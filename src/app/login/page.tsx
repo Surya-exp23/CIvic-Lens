@@ -81,7 +81,7 @@ function AuthContent() {
       {/* Wordmark */}
       <div style={{ textAlign: 'center', marginBottom: 40 }}>
         <Link href="/" style={{ display: 'inline-flex', alignItems: 'center', gap: 10, textDecoration: 'none' }}>
-          <img src="/Untitled-2.svg" alt="CivicLens" style={{ width: 30, height: 30 }} />
+          <img src="/logo.svg" alt="CivicLens" style={{ width: 30, height: 30 }} />
           <span style={{ fontWeight: 800, fontSize: 18, letterSpacing: '-0.03em', color: 'var(--text-primary)' }}>
             CivicLens
           </span>

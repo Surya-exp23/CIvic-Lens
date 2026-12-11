@@ -614,7 +614,7 @@ export default function ReportPage() {
       {/* Navbar */}
       <nav className="md:px-4" style={{ position: 'fixed', top: 0, left: 0, right: 0, zIndex: 50, height: 64, display: 'flex', alignItems: 'center', padding: '0 32px', background: 'var(--surface-alpha)', backdropFilter: 'blur(12px)', borderBottom: '1px solid var(--border-subtle)' }}>
         <Link href={user ? (user.role === 'admin' ? '/admin' : user.role === 'department' ? '/department' : '/dashboard') : '/'} style={{ display: 'flex', alignItems: 'center', gap: 8, textDecoration: 'none' }}>
-          <img src="/Untitled-2.svg" alt="CivicLens Logo" style={{ width: 28, height: 28 }} />
+          <img src="/logo.svg" alt="CivicLens Logo" style={{ width: 28, height: 28 }} />
           <span style={{ fontWeight: 800, fontSize: 16 }}>CivicLens</span>
         </Link>
         {!user && (

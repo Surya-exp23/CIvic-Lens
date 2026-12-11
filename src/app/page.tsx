@@ -141,9 +141,7 @@ export default function LandingPage() {
       <nav className={'landing-nav' + (scrolled ? ' scrolled' : '')} style={{ position: 'fixed', top: 0, left: 0, right: 0, zIndex: 50, background: 'rgba(250,248,244,0.85)', backdropFilter: 'blur(16px) saturate(1.4)', WebkitBackdropFilter: 'blur(16px) saturate(1.4)', borderBottom: '1px solid rgba(18,38,58,0.06)' }}>
         <div style={{ maxWidth: 1200, margin: '0 auto', padding: '0 24px', height: 58, display: 'flex', alignItems: 'center', gap: 28 }}>
           <Link href="/" style={{ display: 'flex', alignItems: 'center', gap: 9, textDecoration: 'none', color: C.ink }}>
-            <span style={{ width: 30, height: 30, borderRadius: 8, background: 'linear-gradient(135deg, #1B6B4A, #145239)', boxShadow: '0 4px 12px rgba(27,107,74,0.35)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-              <MapPin size={17} color="#fff" />
-            </span>
+            <img src="/logo.svg" alt="CivicLens Logo" style={{ width: 34, height: 34 }} />
             <span style={{ fontWeight: 800, fontSize: 18.5, letterSpacing: '-0.02em' }}>CivicLens</span>
           </Link>
           <div style={{ flex: 1 }} />
@@ -310,9 +308,7 @@ export default function LandingPage() {
         <div className="md:grid-cols-2" style={{ maxWidth: 1200, margin: '0 auto', display: 'grid', gridTemplateColumns: '1.4fr 1fr 1fr 1fr', gap: 40, paddingBottom: 48 }}>
           <div>
             <div style={{ display: 'flex', alignItems: 'center', gap: 9, marginBottom: 14 }}>
-              <span style={{ width: 34, height: 34, borderRadius: 9, background: C.green, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                <MapPin size={19} color="#fff" />
-              </span>
+              <img src="/logo.svg" alt="CivicLens Logo" style={{ width: 36, height: 36 }} />
               <span style={{ fontWeight: 800, fontSize: 20, color: '#fff', letterSpacing: '-0.02em' }}>CivicLens</span>
             </div>
             <p style={{ fontSize: 13.5, lineHeight: 1.65, color: '#9FB0BE', maxWidth: 280 }}>Built for communities to report, track, and resolve local issues together.</p>

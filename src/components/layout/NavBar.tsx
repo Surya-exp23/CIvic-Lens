@@ -31,7 +31,7 @@ export function Navbar() {
     }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 8, flex: 1 }}>
         <Link href={user ? (user.role === 'admin' ? '/admin' : user.role === 'department' ? '/department' : '/dashboard') : '/'} style={{ display: 'flex', alignItems: 'center', gap: 8, textDecoration: 'none', color: 'inherit' }}>
-          <img src="/Untitled-2.svg" alt="CivicLens Logo" style={{ width: 32, height: 32 }} />
+          <img src="/logo.svg" alt="CivicLens Logo" style={{ width: 32, height: 32 }} />
           <span style={{ fontWeight: 800, fontSize: 18, letterSpacing: '-0.02em' }}>
             CivicLens
           </span>
@@ -70,7 +70,7 @@ export function Footer() {
     }}>
       <div style={{ maxWidth: 1280, margin: '0 auto', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-          <img src="/Untitled-2.svg" alt="CivicLens Logo" style={{ width: 28, height: 28 }} />
+          <img src="/logo.svg" alt="CivicLens Logo" style={{ width: 28, height: 28 }} />
           <span style={{ fontWeight: 700, fontSize: 15 }}>CivicLens</span>
           <span style={{ color: 'var(--text-muted)', fontSize: 13, marginLeft: 8 }}>
             AI-Powered Civic Intelligence

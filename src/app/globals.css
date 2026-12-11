@@ -604,3 +604,9 @@ body {
   .map-pin { transition: none; }
 }
 
+
+@media (max-width: 768px) {
+  .citizen-sidebar { width: 72px !important; padding: 24px 12px !important; }
+  .citizen-sidebar-spacer { width: 72px !important; }
+  .citizen-sidebar nav a { justify-content: center !important; padding: 11px 0 !important; font-size: 0 !important; }
+}

@@ -2,7 +2,7 @@
 import { useState, useEffect } from 'react';
 import { useAuth } from '@/context/AuthContext';
 import { apiClient } from '@/lib/apiClient';
-import { Navbar, Footer } from '@/components/layout/NavBar';
+import CitizenSidebar from '@/components/layout/CitizenSidebar';
 import Link from 'next/link';
 import { User, MapPin, Activity, Calendar } from 'lucide-react';
 
@@ -27,21 +27,18 @@ export default function ProfilePage() {
   if (!user) {
     return (
       <div style={{ minHeight: '100vh', background: 'var(--bg)', display: 'flex', flexDirection: 'column' }}>
-        <Navbar />
         <div style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', flexDirection: 'column', gap: 16 }}>
           <p style={{ color: 'var(--text-muted)' }}>You must be logged in to view your profile.</p>
           <Link href="/login" className="btn btn-primary">Log In</Link>
         </div>
-        <Footer />
       </div>
     );
   }
 
   return (
-    <div style={{ minHeight: '100vh', background: 'var(--bg)', display: 'flex', flexDirection: 'column' }}>
-      <Navbar />
-      
-      <main style={{ flex: 1, maxWidth: 1000, margin: '0 auto', width: '100%', padding: '100px 24px 60px' }}>
+    <div style={{ minHeight: '100vh', background: 'var(--bg)', display: 'flex' }}>
+      <CitizenSidebar active="/profile" />
+      <main style={{ flex: 1, minWidth: 0, maxWidth: 1000, margin: '0 auto', width: '100%', padding: '40px 24px 60px' }}>
         <div style={{ display: 'flex', alignItems: 'flex-start', gap: 32, flexWrap: 'wrap' }}>
           
           {/* User Info Card */}
@@ -124,8 +121,6 @@ export default function ProfilePage() {
           </div>
         </div>
       </main>
-      
-      <Footer />
     </div>
   );
 }
