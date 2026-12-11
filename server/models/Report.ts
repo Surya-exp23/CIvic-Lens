@@ -22,6 +22,7 @@ export interface IReport extends Document {
   // Status & Triage
   status: 'open' | 'assigned' | 'in_progress' | 'resolved';
   priorityScore: number;
+  commentCount: number;
   
   // Relations
   assignedDepartment?: string;
@@ -68,6 +69,7 @@ const ReportSchema = new Schema(
       default: 'open',
     },
     priorityScore: { type: Number, default: 0 },
+    commentCount: { type: Number, default: 0 },
     
     assignedDepartment: { type: String },
     duplicateOf: { type: Schema.Types.ObjectId, ref: 'Report' },

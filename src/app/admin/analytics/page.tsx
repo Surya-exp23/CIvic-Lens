@@ -40,7 +40,7 @@ export default function AdminAnalyticsPage() {
         <div style={{ marginBottom: 8 }}>
           <Link href="/admin" style={{ display: 'flex', alignItems: 'center', gap: 8, textDecoration: 'none', marginBottom: 4 }}>
             <img src="/logo.svg" alt="CivicLens Logo" style={{ width: 28, height: 28 }} />
-            <span style={{ fontWeight: 800, fontSize: 15 }}>CivicLens</span>
+            <span style={{ fontFamily: 'var(--font-manrope)', fontWeight: 800, fontSize: 15 }}>CivicLens</span>
           </Link>
           <div style={{ display: 'inline-block', padding: '3px 10px', borderRadius: 999, background: 'var(--critical-dim)', border: '1px solid rgba(239,68,68,0.2)', marginBottom: 24 }}>
             <span style={{ fontSize: 10, fontWeight: 700, color: 'var(--critical)', letterSpacing: '0.05em' }}>ADMIN PANEL</span>

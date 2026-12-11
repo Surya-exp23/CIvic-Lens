@@ -82,7 +82,7 @@ function AuthContent() {
       <div style={{ textAlign: 'center', marginBottom: 40 }}>
         <Link href="/" style={{ display: 'inline-flex', alignItems: 'center', gap: 10, textDecoration: 'none' }}>
           <img src="/logo.svg" alt="CivicLens" style={{ width: 30, height: 30 }} />
-          <span style={{ fontWeight: 800, fontSize: 18, letterSpacing: '-0.03em', color: 'var(--text-primary)' }}>
+          <span style={{ fontFamily: 'var(--font-manrope)', fontWeight: 800, fontSize: 18, letterSpacing: '-0.03em', color: 'var(--text-primary)' }}>
             CivicLens
           </span>
         </Link>
@@ -241,9 +241,9 @@ function AuthContent() {
                             textTransform: 'capitalize',
                             letterSpacing: '-0.01em',
                             transition: 'all 0.15s ease',
-                            background: role === r ? 'var(--text-primary)' : 'transparent',
-                            borderColor: role === r ? 'var(--text-primary)' : 'var(--border)',
-                            color: role === r ? 'var(--bg)' : 'var(--text-secondary)',
+                            background: role === r ? 'var(--accent)' : 'transparent',
+                            borderColor: role === r ? 'var(--accent)' : 'var(--border)',
+                            color: role === r ? '#fff' : 'var(--text-secondary)',
                           }}
                         >
                           {r}

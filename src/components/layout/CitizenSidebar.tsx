@@ -43,7 +43,7 @@ export default function CitizenSidebar({ active }: { active: string }) {
       >
         <Link href="/dashboard" title="CivicLens" style={{ display: 'flex', alignItems: 'center', gap: 8, textDecoration: 'none', marginBottom: 32, justifyContent: collapsed ? 'center' : 'flex-start' }}>
           <img src="/logo.svg" alt="CivicLens Logo" style={{ width: 32, height: 32, flexShrink: 0 }} />
-          {!collapsed && <span style={{ fontWeight: 800, fontSize: 16, whiteSpace: 'nowrap' }}>CivicLens</span>}
+          {!collapsed && <span style={{ fontFamily: 'var(--font-manrope)', fontWeight: 800, fontSize: 16, letterSpacing: '-0.02em', whiteSpace: 'nowrap' }}>CivicLens</span>}
         </Link>
 
         <nav style={{ display: 'flex', flexDirection: 'column', gap: 4, flex: 1 }}>

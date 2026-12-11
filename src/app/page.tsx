@@ -142,7 +142,7 @@ export default function LandingPage() {
         <div style={{ maxWidth: 1200, margin: '0 auto', padding: '0 24px', height: 58, display: 'flex', alignItems: 'center', gap: 28 }}>
           <Link href="/" style={{ display: 'flex', alignItems: 'center', gap: 9, textDecoration: 'none', color: C.ink }}>
             <img src="/logo.svg" alt="CivicLens Logo" style={{ width: 34, height: 34 }} />
-            <span style={{ fontWeight: 800, fontSize: 18.5, letterSpacing: '-0.02em' }}>CivicLens</span>
+            <span style={{ fontFamily: 'var(--font-manrope)', fontWeight: 800, fontSize: 18.5, letterSpacing: '-0.02em' }}>CivicLens</span>
           </Link>
           <div style={{ flex: 1 }} />
           <Link href="/login" className="landing-link" style={{ fontSize: 14.5, fontWeight: 600, color: C.ink, textDecoration: 'none' }}>Log in</Link>
@@ -309,7 +309,7 @@ export default function LandingPage() {
           <div>
             <div style={{ display: 'flex', alignItems: 'center', gap: 9, marginBottom: 14 }}>
               <img src="/logo.svg" alt="CivicLens Logo" style={{ width: 36, height: 36 }} />
-              <span style={{ fontWeight: 800, fontSize: 20, color: '#fff', letterSpacing: '-0.02em' }}>CivicLens</span>
+              <span style={{ fontFamily: 'var(--font-manrope)', fontWeight: 800, fontSize: 20, color: '#fff', letterSpacing: '-0.02em' }}>CivicLens</span>
             </div>
             <p style={{ fontSize: 13.5, lineHeight: 1.65, color: '#9FB0BE', maxWidth: 280 }}>Built for communities to report, track, and resolve local issues together.</p>
           </div>

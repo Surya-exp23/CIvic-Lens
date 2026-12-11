@@ -61,7 +61,7 @@ function PriorityQueue({ reports }: { reports: any[] }) {
       <div style={{ padding: '16px 20px', borderBottom: '1px solid var(--border)', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
           <Briefcase size={16} color="var(--medium)" />
-          <span style={{ fontWeight: 700, fontSize: 15 }}>Department Active Queue</span>
+          <span style={{ fontFamily: 'var(--font-manrope)', fontWeight: 700, fontSize: 15 }}>Department Active Queue</span>
         </div>
         <span style={{ fontSize: 12, color: 'var(--text-muted)' }}>Top {actionable.length} assigned issues</span>
       </div>
@@ -162,7 +162,7 @@ export default function DepartmentPage() {
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 8 }}>
           <Link href="/department" style={{ display: 'flex', alignItems: 'center', gap: 8, textDecoration: 'none', marginBottom: 4 }}>
             <img src="/logo.svg" alt="CivicLens Logo" style={{ width: 28, height: 28 }} />
-            <span style={{ fontWeight: 800, fontSize: 15 }}>CivicLens</span>
+            <span style={{ fontFamily: 'var(--font-manrope)', fontWeight: 800, fontSize: 15 }}>CivicLens</span>
           </Link>
           <button className="md:block" style={{ display: 'none', background: 'none', border: 'none', color: 'var(--text-secondary)', cursor: 'pointer' }} onClick={() => setIsSidebarOpen(false)}>
             <X size={20} />

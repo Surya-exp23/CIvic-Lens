@@ -1,5 +1,6 @@
 import { Router } from 'express';
 import { createReport, getReports, getReportById, analyzeReport, checkDuplicates } from '../controllers/reports';
+import { getComments, createComment } from '../controllers/comments';
 import { authenticate, optionalAuthenticate } from '../middleware/auth';
 import { validate } from '../middleware/validate';
 import { z } from 'zod';
@@ -24,6 +25,8 @@ const reportSchema = z.object({
 router.post('/', optionalAuthenticate, validate(reportSchema), createReport);
 router.get('/', getReports); // public or auth depending on need; let's allow public for map
 router.get('/:id', getReportById);
+router.get('/:id/comments', getComments);
+router.post('/:id/comments', authenticate, createComment);
 
 router.post('/analyze', optionalAuthenticate, analyzeReport);
 router.post('/duplicate-check', optionalAuthenticate, checkDuplicates);

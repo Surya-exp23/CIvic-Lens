@@ -4,7 +4,8 @@ export const calculatePriorityScore = (
   duplicateCount: number,
   nearbyPOIBoost: number, // 0 to 15 based on schools/hospitals/roads
   locationRiskBase: number, // 0 to 15 based on category
-  daysUnresolved: number
+  daysUnresolved: number,
+  commentCount: number = 0
 ): number => {
   // Severity Weight (0-40)
   let severityBase = 0;
@@ -29,7 +30,10 @@ export const calculatePriorityScore = (
   // Age Weight (0-5)
   const ageWeight = Math.min(5, daysUnresolved);
 
-  const totalScore = severityWeight + communityImpactWeight + locationRiskWeight + duplicateWeight + ageWeight;
+  // Citizen comments weight (0-20): more comments, higher priority
+  const commentWeight = Math.min(20, commentCount * 2);
+
+  const totalScore = severityWeight + communityImpactWeight + locationRiskWeight + duplicateWeight + ageWeight + commentWeight;
   
   return Math.min(Math.max(Math.round(totalScore), 0), 100);
 };
