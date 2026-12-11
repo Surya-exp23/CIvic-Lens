@@ -5,6 +5,7 @@ import { ArrowRight, MapPin, CheckCircle2 } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { useAuth } from '@/context/AuthContext';
 import { FlipText } from '@/components/FlipText';
+import { apiClient } from '@/lib/apiClient';
 
 // Animated counter hook
 function useCounter(target: number, duration = 1200) {
@@ -83,11 +84,6 @@ const featureCards = [
   { img: '/images/feature-2.svg', title: 'Live City Map', text: 'Explore all reported issues across wards. Filter by status, category, and resolution progress.' },
   { img: '/images/feature-3.svg', title: 'Transparent Outcomes', text: 'Public logs show resolution times, actions taken, and ward-level performance metrics.' },
 ];
-const reports = [
-  { img: '/images/report-1.svg', title: 'Overflowing trash bin near park entrance', meta: 'MG Road · Reported today', status: 'Resolved', badge: ['#E5F2EA', C.green] },
-  { img: '/images/report-2.svg', title: 'Cracked footpath blocking wheelchair access', meta: 'Clock Tower Road · Reported 2 days ago', status: 'In Progress', badge: ['#FBF0DA', '#9A6B14'] },
-  { img: '/images/report-3.svg', title: 'Broken streetlight on a dark stretch', meta: 'Sardarpura · Reported 3 days ago', status: 'Open', badge: ['#FBE9E7', '#B03A2E'] },
-];
 const footerCols = [
   { title: 'Product', links: [['Live Map', '/explore'], ['Report an Issue', '/report'], ['Features', '#features'], ['How It Works', '#how-it-works']] },
   { title: 'Community', links: [['Guidelines', '#'], ['Volunteer', '#'], ['Help Centre', '#']] },
@@ -103,6 +99,13 @@ export default function LandingPage() {
   const [scrolled, setScrolled] = useState(false);
   const headlineWords = ['impact', 'outcome', 'solution', 'responsibility', 'vision'];
   const [wordIndex, setWordIndex] = useState(0);
+  const [recentReports, setRecentReports] = useState<any[]>([]);
+
+  useEffect(() => {
+    apiClient.get('/reports?sort=recent&limit=4')
+      .then(d => setRecentReports(d.reports || []))
+      .catch(() => setRecentReports([]));
+  }, []);
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -277,18 +280,31 @@ export default function LandingPage() {
             </Link>
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
-            {reports.map((r, i) => (
-              <Reveal key={r.title} delay={i * 90}>
-              <div className="landing-card landing-report" style={{ ...card, display: 'flex', alignItems: 'center', gap: 18, padding: 14 }}>
-                <img src={r.img} alt="" style={{ width: 118, height: 82, objectFit: 'cover', borderRadius: 10, flexShrink: 0 }} />
-                <div style={{ flex: 1, minWidth: 0 }}>
-                  <p style={{ fontSize: 16, fontWeight: 700, marginBottom: 4 }}>{r.title}</p>
-                  <p style={{ fontSize: 13, color: C.muted }}>{r.meta}</p>
-                </div>
-                <span style={{ background: r.badge[0], color: r.badge[1], fontSize: 12.5, fontWeight: 700, padding: '6px 13px', borderRadius: 999, flexShrink: 0 }}>{r.status}</span>
+            {recentReports.length === 0 ? (
+              <div className="landing-card" style={{ ...card, padding: 28, textAlign: 'center' }}>
+                <p style={{ fontSize: 15, fontWeight: 700, marginBottom: 6 }}>No reports yet</p>
+                <p style={{ fontSize: 13.5, color: C.muted }}>Be the first to report an issue in your neighbourhood.</p>
               </div>
+            ) : recentReports.map((r, i) => {
+              const statusLabel = (r.status || 'open').replace('_', ' ').replace(/\b\w/g, (c: string) => c.toUpperCase());
+              const badge = r.status === 'resolved' ? ['#E5F2EA', C.green] : r.status === 'open' ? ['#FBE9E7', '#B03A2E'] : ['#FBF0DA', '#9A6B14'];
+              const days = Math.floor((Date.now() - new Date(r.createdAt).getTime()) / 86400000);
+              const when = days <= 0 ? 'Reported today' : days === 1 ? 'Reported yesterday' : `Reported ${days} days ago`;
+              return (
+              <Reveal key={r._id} delay={i * 90}>
+              <Link href={`/issues/${r._id}`} style={{ textDecoration: 'none', color: 'inherit' }}>
+              <div className="landing-card landing-report" style={{ ...card, display: 'flex', alignItems: 'center', gap: 18, padding: 14 }}>
+                <img src={r.imageUrl} alt="" style={{ width: 118, height: 82, objectFit: 'cover', borderRadius: 10, flexShrink: 0, background: C.line }} />
+                <div style={{ flex: 1, minWidth: 0 }}>
+                  <p style={{ fontSize: 16, fontWeight: 700, marginBottom: 4, textTransform: 'capitalize' }}>{(r.category || 'Civic issue').replace(/_/g, ' ')}</p>
+                  <p style={{ fontSize: 13, color: C.muted, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{r.address || 'Location on file'} · {when}</p>
+                </div>
+                <span style={{ background: badge[0], color: badge[1], fontSize: 12.5, fontWeight: 700, padding: '6px 13px', borderRadius: 999, flexShrink: 0 }}>{statusLabel}</span>
+              </div>
+              </Link>
               </Reveal>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>

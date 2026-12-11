@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { MapPin, Upload, X, CheckCircle2, AlertTriangle, ArrowLeft, ArrowRight, Camera, Loader2, ChevronDown } from 'lucide-react';
 import { apiClient } from '@/lib/apiClient';
 import { useAuth } from '@/context/AuthContext';
+import CitizenSidebar from '@/components/layout/CitizenSidebar';
 import { PriorityGauge } from '@/components/ui/PriorityGauge';
 
 // --- Step 1: Upload ---
@@ -610,8 +611,11 @@ export default function ReportPage() {
   };
 
   return (
-    <div style={{ minHeight: '100vh', background: 'var(--bg)', padding: '80px 24px 40px' }}>
+    <div style={{ minHeight: '100vh', background: 'var(--bg)', display: 'flex' }}>
+      {user?.role === 'citizen' && <CitizenSidebar active="/report" lockedCollapsed />}
+      <div style={{ flex: 1, minWidth: 0, padding: user?.role === 'citizen' ? '40px 24px' : '80px 24px 40px' }}>
       {/* Navbar */}
+      {user?.role !== 'citizen' && (
       <nav className="md:px-4" style={{ position: 'fixed', top: 0, left: 0, right: 0, zIndex: 50, height: 64, display: 'flex', alignItems: 'center', padding: '0 32px', background: 'var(--surface-alpha)', backdropFilter: 'blur(12px)', borderBottom: '1px solid var(--border-subtle)' }}>
         <Link href={user ? (user.role === 'admin' ? '/admin' : user.role === 'department' ? '/department' : '/dashboard') : '/'} style={{ display: 'flex', alignItems: 'center', gap: 8, textDecoration: 'none' }}>
           <img src="/logo.svg" alt="CivicLens Logo" style={{ width: 28, height: 28 }} />
@@ -623,6 +627,7 @@ export default function ReportPage() {
           </div>
         )}
       </nav>
+      )}
 
       <div style={{ maxWidth: 600, margin: '0 auto' }}>
         {/* Step indicator */}
@@ -692,6 +697,7 @@ export default function ReportPage() {
             </motion.div>
           </AnimatePresence>
         </div>
+      </div>
       </div>
     </div>
   );

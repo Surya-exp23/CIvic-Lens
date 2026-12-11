@@ -7,6 +7,8 @@ import { MapPin, X, ExternalLink, Filter, ArrowLeft } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { apiClient } from '@/lib/apiClient';
 import { FilterDropdown } from '@/components/ui/FilterDropdown';
+import { useAuth } from '@/context/AuthContext';
+import CitizenSidebar from '@/components/layout/CitizenSidebar';
 
 // Dynamic import for Leaflet (SSR disabled)
 const MapComponent = dynamic(() => import('@/components/map/LeafletMap'), { 
@@ -24,6 +26,8 @@ const STATUSES = ['all', 'open', 'assigned', 'in_progress', 'resolved'];
 
 export default function ExplorePage() {
   const router = useRouter();
+  const { user } = useAuth();
+  const isCitizen = user?.role === 'citizen';
   const [issues, setIssues] = useState<any[]>([]);
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [selectedStatus, setSelectedStatus] = useState('all');
@@ -52,7 +56,9 @@ export default function ExplorePage() {
   });
 
   return (
-    <div style={{ height: '100vh', background: 'var(--bg)', display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
+    <div style={{ height: '100vh', background: 'var(--bg)', display: 'flex', overflow: 'hidden' }}>
+      {isCitizen && <CitizenSidebar active="/explore" lockedCollapsed />}
+      <div style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
       {/* Top nav */}
       <nav style={{ height: 56, display: 'flex', alignItems: 'center', padding: '0 20px', gap: 16, background: 'var(--surface)', borderBottom: '1px solid var(--border)', zIndex: 1000, position: 'relative', flexShrink: 0 }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
@@ -162,6 +168,7 @@ export default function ExplorePage() {
             </Link>
           </motion.div>
         )}
+      </div>
       </div>
     </div>
   );

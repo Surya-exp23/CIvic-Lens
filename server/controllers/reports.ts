@@ -121,7 +121,11 @@ export const getReports = asyncHandler(async (req: Request, res: Response) => {
     };
   }
 
-  const reports = await Report.find(filter).sort({ priorityScore: -1 });
+  const sort = req.query.sort === 'recent' ? { createdAt: -1 as const } : { priorityScore: -1 as const };
+  const limit = Math.min(Number(req.query.limit) || 0, 50);
+  let query = Report.find(filter).sort(sort);
+  if (limit > 0) query = query.limit(limit);
+  const reports = await query;
   res.status(200).json({ reports, total: reports.length });
 });
 

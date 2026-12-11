@@ -12,10 +12,11 @@ const ITEMS = [
   { href: '/profile', icon: <User size={18} />, label: 'Profile' },
 ];
 
-export default function CitizenSidebar({ active }: { active: string }) {
+export default function CitizenSidebar({ active, lockedCollapsed = false }: { active: string; lockedCollapsed?: boolean }) {
   const { user, logout } = useAuth();
   const router = useRouter();
-  const [collapsed, setCollapsed] = useState(false);
+  const [collapsedState, setCollapsed] = useState(false);
+  const collapsed = lockedCollapsed || collapsedState;
   const [edgeHover, setEdgeHover] = useState(false);
   const width = collapsed ? 72 : 220;
 
@@ -86,6 +87,7 @@ export default function CitizenSidebar({ active }: { active: string }) {
           </button>
         </div>
 
+        {!lockedCollapsed && (
         <button
           onClick={() => setCollapsed(!collapsed)}
           title={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
@@ -102,6 +104,7 @@ export default function CitizenSidebar({ active }: { active: string }) {
         >
           {collapsed ? <ChevronRight size={15} /> : <ChevronLeft size={15} />}
         </button>
+        )}
       </aside>
     </>
   );

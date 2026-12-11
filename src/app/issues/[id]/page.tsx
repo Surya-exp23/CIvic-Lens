@@ -8,6 +8,7 @@ import { apiClient } from '@/lib/apiClient';
 import { PriorityGauge } from '@/components/ui/PriorityGauge';
 import { StatusTimeline } from '@/components/ui/StatusTimeline';
 import { useAuth } from '@/context/AuthContext';
+import CitizenSidebar from '@/components/layout/CitizenSidebar';
 
 export default function IssueDetailPage() {
   const { user } = useAuth();
@@ -68,8 +69,11 @@ export default function IssueDetailPage() {
   }
 
   return (
-    <div style={{ minHeight: '100vh', background: 'var(--bg)', padding: '80px 24px 40px' }}>
+    <div style={{ minHeight: '100vh', background: 'var(--bg)', display: 'flex' }}>
+      {user?.role === 'citizen' && <CitizenSidebar active="/explore" lockedCollapsed />}
+      <div style={{ flex: 1, minWidth: 0, padding: user?.role === 'citizen' ? '40px 24px' : '80px 24px 40px' }}>
       {/* Minimal navbar */}
+      {user?.role !== 'citizen' && (
       <nav style={{ position: 'fixed', top: 0, left: 0, right: 0, zIndex: 50, height: 64, display: 'flex', alignItems: 'center', padding: '0 32px', background: 'var(--surface-alpha)', backdropFilter: 'blur(12px)', borderBottom: '1px solid var(--border-subtle)' }}>
         <Link href={user ? (user.role === 'admin' ? '/admin' : user.role === 'department' ? '/department' : '/dashboard') : '/'} style={{ display: 'flex', alignItems: 'center', gap: 8, textDecoration: 'none' }}>
           <img src="/logo.svg" alt="CivicLens Logo" style={{ width: 28, height: 28 }} />
@@ -79,6 +83,7 @@ export default function IssueDetailPage() {
           <Link href="/explore" className="btn btn-ghost btn-sm">← Back to Map</Link>
         </div>
       </nav>
+      )}
 
       <div style={{ maxWidth: 900, margin: '0 auto' }}>
         {/* Header row */}
@@ -272,6 +277,7 @@ export default function IssueDetailPage() {
             </div>
           )}
         </div>
+      </div>
       </div>
     </div>
   );
