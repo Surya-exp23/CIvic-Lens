@@ -136,19 +136,19 @@ export default function LandingPage() {
 
 
   return (
-    <div style={{ minHeight: '100vh', background: C.bg, color: C.ink, fontFamily: 'var(--font-manrope)', overflowX: 'hidden', paddingTop: 72 }}>
+    <div style={{ minHeight: '100vh', background: C.bg, color: C.ink, fontFamily: 'var(--font-manrope)', overflowX: 'hidden', paddingTop: 58 }}>
       {/* Navbar */}
-      <nav className={'landing-nav' + (scrolled ? ' scrolled' : '')} style={{ position: 'fixed', top: 0, left: 0, right: 0, zIndex: 50, background: 'rgba(255,255,255,0.92)', backdropFilter: 'blur(12px)', WebkitBackdropFilter: 'blur(12px)', borderBottom: '1px solid ' + C.line }}>
-        <div style={{ maxWidth: 1200, margin: '0 auto', padding: '0 24px', height: 72, display: 'flex', alignItems: 'center', gap: 28 }}>
+      <nav className={'landing-nav' + (scrolled ? ' scrolled' : '')} style={{ position: 'fixed', top: 0, left: 0, right: 0, zIndex: 50, background: 'rgba(250,248,244,0.85)', backdropFilter: 'blur(16px) saturate(1.4)', WebkitBackdropFilter: 'blur(16px) saturate(1.4)', borderBottom: '1px solid rgba(18,38,58,0.06)' }}>
+        <div style={{ maxWidth: 1200, margin: '0 auto', padding: '0 24px', height: 58, display: 'flex', alignItems: 'center', gap: 28 }}>
           <Link href="/" style={{ display: 'flex', alignItems: 'center', gap: 9, textDecoration: 'none', color: C.ink }}>
-            <span style={{ width: 34, height: 34, borderRadius: 9, background: C.green, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-              <MapPin size={19} color="#fff" />
+            <span style={{ width: 30, height: 30, borderRadius: 8, background: 'linear-gradient(135deg, #1B6B4A, #145239)', boxShadow: '0 4px 12px rgba(27,107,74,0.35)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+              <MapPin size={17} color="#fff" />
             </span>
-            <span style={{ fontWeight: 800, fontSize: 20, letterSpacing: '-0.02em' }}>CivicLens</span>
+            <span style={{ fontWeight: 800, fontSize: 18.5, letterSpacing: '-0.02em' }}>CivicLens</span>
           </Link>
           <div style={{ flex: 1 }} />
           <Link href="/login" className="landing-link" style={{ fontSize: 14.5, fontWeight: 600, color: C.ink, textDecoration: 'none' }}>Log in</Link>
-          <Link href="/report" className="landing-btn" style={{ ...btnGreen, padding: '10px 18px', fontSize: 14 }}>Report an Issue</Link>
+          <Link href="/report" className="landing-btn" style={{ ...btnGreen, padding: '8px 16px', fontSize: 13.5, borderRadius: 999, boxShadow: '0 4px 14px rgba(27,107,74,0.30)' }}>Report an Issue</Link>
         </div>
       </nav>
 
@@ -156,7 +156,6 @@ export default function LandingPage() {
       <section style={{ padding: '56px 24px 84px' }}>
         <div className="md:grid-cols-1" style={{ maxWidth: 1200, margin: '0 auto', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 56, alignItems: 'center' }}>
           <div className="landing-rise">
-            <p style={{ fontSize: 12, fontWeight: 800, letterSpacing: '0.12em', color: C.green, marginBottom: 18 }}>AI-POWERED CIVIC REPORTING</p>
             <h1 style={{ fontSize: 'clamp(38px, 4.6vw, 58px)', fontWeight: 800, lineHeight: 1.08, letterSpacing: '-0.03em', marginBottom: 20, minHeight: '3.24em' }}>
               See the problem.<br />
               Understand the{' '}
@@ -296,19 +295,6 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* Testimonial */}
-      <section style={{ padding: '0 24px 88px' }}>
-        <Reveal>
-        <div className="md:flex-col landing-card" style={{ maxWidth: 900, margin: '0 auto', background: C.surface, border: '1px solid ' + C.line, borderRadius: 16, boxShadow: '0 2px 10px rgba(18,38,58,0.05)', padding: '36px 40px', display: 'flex', gap: 24, alignItems: 'flex-start' }}>
-          <img src="/images/testimonial.svg" alt="Priya Sharma" style={{ width: 64, height: 64, borderRadius: '50%', flexShrink: 0 }} />
-          <div>
-            <p style={{ fontSize: 17.5, lineHeight: 1.65, marginBottom: 14 }}>“CivicLens made it so easy to report the drain issue near our school. I received updates the whole way and it was fixed within 3 days. Finally a platform that listens to us.”</p>
-            <p style={{ fontWeight: 800, fontSize: 14.5 }}>Priya Sharma</p>
-            <p style={{ fontSize: 13, color: C.muted }}>Resident, Sardarpura · Verified citizen</p>
-          </div>
-        </div>
-        </Reveal>
-      </section>
 
       {/* CTA */}
       <section style={{ background: C.green, padding: '72px 24px', textAlign: 'center' }}>
